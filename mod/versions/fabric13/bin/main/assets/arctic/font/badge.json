@@ -1,0 +1,34 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "arctic:font/badge.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "arctic:font/speaker.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        " ": 1,
+        "\ue002": 10,
+        "\ue003": 10,
+        "\ue004": 10,
+        "\ue005": 10,
+        "\ue006": 10,
+        "\ue007": 10
+      }
+    }
+  ]
+}
