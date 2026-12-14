@@ -22,8 +22,8 @@ const APP_ID: &str = "1553107151306760263";
 /// titles a presence with its application's name).
 const CLIENT_APP_ID: &str = "1554589488825639042";
 const LOGO: &str =
-    "https://raw.githubusercontent.com/brksfrb/arctic-launcher/main/docs/assets/icon.png";
-const SITE: &str = "https://arcticlauncher.com";
+    "https://raw.githubusercontent.com/Zyntrix-code/ZR-launcher/main/docs/assets/icon.png";
+const SITE: &str = "https://github.com/Zyntrix-code/ZR-launcher";
 /// How often to look for Discord again while it isn't running.
 const RETRY: Duration = Duration::from_secs(20);
 /// Discord rejects a line longer than this.
@@ -110,18 +110,6 @@ impl Discord {
     /// or the address the player connected with. It is used only when
     /// `show_server` is on.
     pub fn sync(
-        &mut self,
-        _enabled: bool,
-        _playing: bool,
-        _together: Option<String>,
-        _show_server: bool,
-        _reported_server: Option<String>,
-    ) {
-        return;
-    }
-
-    #[allow(dead_code)]
-    pub fn _sync_disabled(
         &mut self,
         enabled: bool,
         playing: bool,
