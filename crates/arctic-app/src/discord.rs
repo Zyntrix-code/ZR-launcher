@@ -16,8 +16,8 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use crate::t;
 use discord_rich_presence::activity::{Activity, ActivityType, Assets, Button, Timestamps};
 use discord_rich_presence::{DiscordIpc, DiscordIpcClient};
-/// Discord application "Arctic Launcher".
-const APP_ID: &str = "1553107151306760263";
+/// Discord application "ZR Launcher".
+const APP_ID: &str = "1582182633344077826";
 /// Discord application "Arctic Client", shown while the game runs (Discord
 /// titles a presence with its application's name).
 const CLIENT_APP_ID: &str = "1554589488825639042";
