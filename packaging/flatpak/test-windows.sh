@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 results=${1:?test results directory}
-app=com.arcticlauncher.ArcticLauncher
+app=com.zrlauncher.ZrLauncher
 capture_results() {
   flatpak kill "$app" 2>/dev/null || true
   if [ -n "${title_game_dir:-}" ] && [ -d "$title_game_dir/screenshots" ]; then
@@ -20,7 +20,7 @@ flatpak run --command=xrandr "$app" --query > "$results/display-modes.txt"
 # Preserve its thread dump before the outer timeout kills this disposable CI game.
 run_replay() {
   local instance=$1 log=$2 game_pid diagnostic_pid result=0
-  timeout 420 flatpak run --command=arctic "$app" --json launch --instance "$instance" --offline FlatpakTest --memory 2G --wait > "$log" 2>&1 &
+  timeout 420 flatpak run --command=zr "$app" --json launch --instance "$instance" --offline FlatpakTest --memory 2G --wait > "$log" 2>&1 &
   game_pid=$!
   (sleep 200; if kill -0 "$game_pid" 2>/dev/null; then pkill -QUIT -x java || true; fi) &
   diagnostic_pid=$!
@@ -35,7 +35,7 @@ pid=$!
 ready=false
 for ((i=0; i<45; i++)); do
   kill -0 "$pid"
-  if xwininfo -root -tree | grep -q 'Arctic Launcher'; then ready=true; break; fi
+  if xwininfo -root -tree | grep -q 'Zr Launcher'; then ready=true; break; fi
   sleep 1
 done
 test "$ready" = true
@@ -46,9 +46,9 @@ flatpak kill "$app"
 wait "$pid" || true
 
 # The self-test logs a "packstest:" line about 10 s after the mod starts. If none shows up within
-# 120 s of launch the game is not running the test at all (for example the Arctic Client was built
+# 120 s of launch the game is not running the test at all (for example the Zr Client was built
 # without development scenes): fail with that reason instead of waiting for the outer timeout.
-flatpak run --command=arctic "$app" --json launch --instance flatpak-packs --offline FlatpakTest --memory 2G --wait > "$results/packs.log" 2>&1 &
+flatpak run --command=zr "$app" --json launch --instance flatpak-packs --offline FlatpakTest --memory 2G --wait > "$results/packs.log" 2>&1 &
 packs_pid=$!
 packs_result=
 for ((i=0; i<240; i++)); do
@@ -84,11 +84,11 @@ for variant in plain modmenu flashback both; do
     flashback) replay=on; expected=flashback ;;
     both) menu=on; replay=on; expected=modmenu,flashback ;;
   esac
-  flatpak run --command=arctic "$app" mods toggle "$modmenu_file" --instance flatpak-title "$menu"
-  flatpak run --command=arctic "$app" mods toggle "$flashback_file" --instance flatpak-title "$replay"
-  flatpak run --command=arctic "$app" instances edit flatpak-title \
-    --jvm-args="-Darctic.selftest=title-compat -Darctic.selftest.titleMods=$expected"
-  if ! timeout 240 flatpak run --command=arctic "$app" --json launch --instance flatpak-title --offline FlatpakTest --memory 2G --wait > "$results/title-$variant.log" 2>&1; then
+  flatpak run --command=zr "$app" mods toggle "$modmenu_file" --instance flatpak-title "$menu"
+  flatpak run --command=zr "$app" mods toggle "$flashback_file" --instance flatpak-title "$replay"
+  flatpak run --command=zr "$app" instances edit flatpak-title \
+    --jvm-args="-Dzr.selftest=title-compat -Dzr.selftest.titleMods=$expected"
+  if ! timeout 240 flatpak run --command=zr "$app" --json launch --instance flatpak-title --offline FlatpakTest --memory 2G --wait > "$results/title-$variant.log" 2>&1; then
     title_failed=true
     flatpak kill "$app" 2>/dev/null || true
   fi
@@ -101,12 +101,12 @@ done
 # Record, save and play back a real world with and without Flashback. Run both
 # cases even if one fails so a compatibility regression is distinguishable.
 replay_failed=false
-flatpak run --command=arctic "$app" mods toggle "$modmenu_file" --instance flatpak-title off
-flatpak run --command=arctic "$app" instances edit flatpak-title --jvm-args="-Darctic.selftest=replay -Darctic.ffmpeg=${ARCTIC_TEST_FFMPEG:?test ffmpeg path}"
+flatpak run --command=zr "$app" mods toggle "$modmenu_file" --instance flatpak-title off
+flatpak run --command=zr "$app" instances edit flatpak-title --jvm-args="-Dzr.selftest=replay -Dzr.ffmpeg=${ZR_TEST_FFMPEG:?test ffmpeg path}"
 for variant in plain flashback; do
   enabled=off
   if [ "$variant" = flashback ]; then enabled=on; fi
-  flatpak run --command=arctic "$app" mods toggle "$flashback_file" --instance flatpak-title "$enabled"
+  flatpak run --command=zr "$app" mods toggle "$flashback_file" --instance flatpak-title "$enabled"
   if ! run_replay flatpak-title "$results/replay-$variant.log"; then
     replay_failed=true
     flatpak kill "$app" 2>/dev/null || true
@@ -124,7 +124,7 @@ if ! grep -F 'replaytest: PASSED' "$results/replay-legacy.log" || grep -E '(repl
 fi
 test "$title_failed" = false && test "$replay_failed" = false
 
-flatpak run --command=arctic "$app" --json launch --instance flatpak-test --offline FlatpakTest --memory 2G --wait > "$results/game.log" 2>&1 &
+flatpak run --command=zr "$app" --json launch --instance flatpak-test --offline FlatpakTest --memory 2G --wait > "$results/game.log" 2>&1 &
 pid=$!
 ready=false
 for ((i=0; i<240; i++)); do
@@ -136,7 +136,7 @@ test "$ready" = true
 sleep 20
 kill -0 "$pid"
 xwininfo -root -tree > "$results/game-windows.txt"
-grep -Ei 'minecraft|arctic' "$results/game-windows.txt"
+grep -Ei 'minecraft|zr' "$results/game-windows.txt"
 if grep -E 'Error starting SoundSystem|Error while loading the narrator' "$results/game.log"; then exit 1; fi
 import -window root "$results/game.png"
 flatpak kill "$app"

@@ -2,7 +2,7 @@
 
 The first Shadow Pup, Ember Hatchling and Cloud Wisp meshes failed visual review. The replacement pup and wisp use textured meshes. The dragon uses its earlier vertex-painted palette again: the textured export suppressed its hand-painted color patches. Its lower jaw now opens before one short breath in a 4.8-second loop and closes after five emissive flame tongues travel forward and upward. All three pets have a short eyelid blink baked into their GLB idle animation; see the [open/closed comparison](blink-check.png). The three replacements are listed in `cosmetics.json`; reproducible sources are in `source/`.
 
-The model shape must establish the animal before small details are added. Paint a restrained pixel texture with an intentional light-to-dark ramp on each material; a single flat color per face is insufficient. Keep the texture density consistent across pieces. Model and paint in Blockbench or an equivalent voxel-art tool, and export an animated GLB for Arctic. Do not substitute a high-quality render for a weak model.
+The model shape must establish the animal before small details are added. Paint a restrained pixel texture with an intentional light-to-dark ramp on each material; a single flat color per face is insufficient. Keep the texture density consistent across pieces. Model and paint in Blockbench or an equivalent voxel-art tool, and export an animated GLB for Zr. Do not substitute a high-quality render for a weak model.
 
 | Pet | Required silhouette and face | Motion |
 | --- | --- | --- |
@@ -12,4 +12,4 @@ The model shape must establish the animal before small details are added. Paint 
 
 The [rotatable 3D viewer](orbit.html) displays the actual GLBs and their idle loops; the [five-angle sheets](index.html) check the attachment silhouette. Before a release, inspect the pets on a moving player in game, including first/last frame seams, equipment overlap, lighting and multiplayer views.
 
-The models under `crates/arctic-cosmetics/assets/cosmetics/` are the selected GLBs. Run `python source/build_v2.py` and `python source/build_textured.py`; copy `source/ember_hatchling.glb` for the dragon, and `source/shadow_pup-textured.glb` and `source/cloud_wisp-textured.glb` for the others. Run `python source/make_data.py` to refresh the embedded 3D viewer assets.
+The models under `crates/zr-cosmetics/assets/cosmetics/` are the selected GLBs. Run `python source/build_v2.py` and `python source/build_textured.py`; copy `source/ember_hatchling.glb` for the dragon, and `source/shadow_pup-textured.glb` and `source/cloud_wisp-textured.glb` for the others. Run `python source/make_data.py` to refresh the embedded 3D viewer assets.

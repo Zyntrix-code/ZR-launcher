@@ -65,4 +65,4 @@ try {
 }
 Write-Host 'Checksum matches. Verify the GitHub attestation with:'
 $quoted = $normalized.Replace("'", "''")
-Write-Host "gh attestation verify '$quoted' --repo brksfrb/arctic-launcher"
+Write-Host "gh attestation verify '$quoted' --repo brksfrb/zr-launcher"

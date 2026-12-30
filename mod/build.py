@@ -1,19 +1,19 @@
-"""Build the Arctic Client for every target in targets.json.
+"""Build the Zr Client for every target in targets.json.
 
 Usage (from anywhere, JDK 25 on JAVA_HOME):
     python mod/build.py [version ...] [--jobs N] [--pack] [--offline]
     python mod/build.py [version ...] --scenes-pack OUT.pack
 With versions, only those targets are built. Each jar goes to dist/, and
-then all of them are packed into dist/arctic-client.pack, which is what the
+then all of them are packed into dist/zr-client.pack, which is what the
 launcher embeds (and what's committed; the jars themselves aren't).
 `--scenes-pack OUT.pack` is for CI game tests only: it builds the listed
 versions with the development scenes and self-tests (-Pdevelopment_scenes=true,
 which releases never have), keeps those jars under build/scenes-dist and packs
 them into OUT.pack. dist/ and the committed pack are left alone, and the
-launcher only reads such a pack when built with ARCTIC_DEV_PACK=1.
+launcher only reads such a pack when built with ZR_DEV_PACK=1.
 `--versions "1.8.9 26.2"` is the fast route for testing: only
 those targets are built, and every other target in the pack is copied from a base pack
-(`--base-pack PATH`; default: mod/dist/arctic-client.pack as on origin/main), so the pack
+(`--base-pack PATH`; default: mod/dist/zr-client.pack as on origin/main), so the pack
 still holds every version. Name `forge-1.8.9` to rebuild the Forge jar too. Without it,
 everything is built. Do the full build as the last step before merging.
 `--pack` only packs the jars already in dist/. `--offline` builds from
@@ -43,8 +43,8 @@ from pathlib import Path
 
 MOD = Path(__file__).resolve().parent
 DIST = MOD / "dist"
-PACK = DIST / "arctic-client.pack"
-MAGIC = b"ARCTICPACK1\n"
+PACK = DIST / "zr-client.pack"
+MAGIC = b"ZRPACK1\n"
 WORKERS = MOD / "build" / "workers"
 # What a worker copy leaves out: build output and things builds don't read.
 SKIP = {"build", ".gradle", "dist", "out", "run", ".idea", "tools"}
@@ -94,12 +94,12 @@ def build_one(root, target):
     )
     if result.returncode != 0:
         return f"{version} failed:\n{result.stdout[-3000:]}{result.stderr[-3000:]}"
-    built = root / f"versions/{project}/build/libs" / f"arctic-mod-{version}-1.0.0.jar"
+    built = root / f"versions/{project}/build/libs" / f"zr-mod-{version}-1.0.0.jar"
     # Release builds must never ship opt-in proof harnesses.
     with zipfile.ZipFile(built) as jar:
         if not SCENES and has_chatcopy_proof(jar):
             return f"{version}: development proof leaked into release jar"
-    shutil.copyfile(built, DIST / f"arctic-mod-{version}.jar")
+    shutil.copyfile(built, DIST / f"zr-mod-{version}.jar")
     print(f"== {version} (covers {covers}) in {time.time() - started:.0f}s", flush=True)
     return None
 
@@ -129,7 +129,7 @@ def read_pack(raw_pack):
     """The inverse of pack(): {build: [(name, data or None for a folder), ...]}."""
     raw = lzma.decompress(raw_pack)
     if not raw.startswith(MAGIC):
-        sys.exit("base pack: not an Arctic pack")
+        sys.exit("base pack: not an Zr pack")
     at = len(MAGIC)
     (n,) = struct.unpack_from("<I", raw, at)
     at += 4
@@ -150,7 +150,7 @@ def base_pack_bytes(path):
     the working copy. In CI a missing origin/main is an error: a stale pack must not pass."""
     if path:
         return Path(path).read_bytes(), f"--base-pack {path}"
-    shown = subprocess.run(["git", "show", "origin/main:mod/dist/arctic-client.pack"], cwd=MOD, capture_output=True)
+    shown = subprocess.run(["git", "show", "origin/main:mod/dist/zr-client.pack"], cwd=MOD, capture_output=True)
     if shown.returncode == 0 and shown.stdout:
         return shown.stdout, "origin/main"
     if os.environ.get("CI"):
@@ -175,9 +175,9 @@ def pack(targets, fresh=None, base=None):
     "sizes": [bytes of each file]}."""
     files, sizes, numbers, jars = [], [], {}, {}
     # The Forge flavour of 1.8.9 (forge/build_forge.py) travels in the pack under its own key.
-    built = [(t["build"], DIST / f"arctic-mod-{t['build']}.jar") for t in targets]
+    built = [(t["build"], DIST / f"zr-mod-{t['build']}.jar") for t in targets]
     if not SCENES:
-        built.append(("forge-1.8.9", DIST / "arctic-forge-1.8.9.jar"))
+        built.append(("forge-1.8.9", DIST / "zr-forge-1.8.9.jar"))
     older = read_pack(base) if base else {}
 
     def add(name, data):
@@ -258,7 +258,7 @@ def main() -> None:
             sys.exit("--versions cannot be combined with positional targets: " + " ".join(args))
         if not versions:
             sys.exit("--versions needs at least one version")
-    OFFLINE.extend(os.environ.get("ARCTIC_GRADLE_FLAGS", "").split())
+    OFFLINE.extend(os.environ.get("ZR_GRADLE_FLAGS", "").split())
     if "--offline" in args:
         OFFLINE.append("--offline")
     wanted = {a for a in args if a not in ("--pack", "--offline")}

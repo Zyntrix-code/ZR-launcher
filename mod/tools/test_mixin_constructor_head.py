@@ -12,11 +12,11 @@ spec.loader.exec_module(mixcheck)
 
 class ConstructorHeadTest(unittest.TestCase):
     def test_glass_regression(self):
-        source = (MOD / "versions/fabric/src/main/java/com/arcticlauncher/mod/mixin/GlassOldImageMixin.java").read_text()
+        source = (MOD / "versions/fabric/src/main/java/com/zrlauncher/mod/mixin/GlassOldImageMixin.java").read_text()
         self.assertEqual([], mixcheck.constructor_head_problems(source))
-        broken = source.replace("private static NativeImage arctic$image", "private NativeImage arctic$image")
+        broken = source.replace("private static NativeImage zr$image", "private NativeImage zr$image")
         self.assertEqual(1, len(mixcheck.constructor_head_problems(broken)))
-        self.assertIn("arctic$image", mixcheck.constructor_head_problems(broken)[0])
+        self.assertIn("zr$image", mixcheck.constructor_head_problems(broken)[0])
 
     def test_injection_forms(self):
         for injector in ("ModifyVariable", "Inject", "Redirect", "ModifyArg", "ModifyArgs",

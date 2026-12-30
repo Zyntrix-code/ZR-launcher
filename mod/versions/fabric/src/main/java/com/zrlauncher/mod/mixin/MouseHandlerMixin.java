@@ -1,0 +1,103 @@
+package com.zrlauncher.mod.mixin;
+
+import com.zrlauncher.client.ZrClient;
+import com.zrlauncher.mod.CapsLockInput;
+import com.zrlauncher.mod.Compat;
+import com.zrlauncher.mod.Input;
+//#if MC >= 1.21.2
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+//#endif
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.MouseHandler;
+//#if MC >= 1.21.9
+import net.minecraft.client.input.MouseButtonInfo;
+//#endif
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Counts clicks for the CPS widgets and keeps held buttons; the wheel zooms while zooming. */
+@Mixin(MouseHandler.class)
+abstract class MouseHandlerMixin {
+	//#if MC >= 1.21.9
+	@Inject(method = "onButton", at = @At("HEAD"), cancellable = true)
+	private void zr$click(long window, MouseButtonInfo info, int action, CallbackInfo ci) {
+		if (copyClicked(info.button(), action) || noticeClicked(action)) {
+			ci.cancel();
+			return;
+		}
+		pressed(info.button(), action);
+	}
+	//#else
+	@Inject(method = "onPress", at = @At("HEAD"), cancellable = true)
+	private void zr$click(long window, int button, int action, int modifiers, CallbackInfo ci) {
+		if (copyClicked(button, action) || noticeClicked(action)) {
+			ci.cancel();
+			return;
+		}
+		pressed(button, action);
+	}
+	//#endif
+	//#if MC >= 1.21.9
+	@Inject(method = "onButton", at = @At("RETURN"))
+	//#else
+	@Inject(method = "onPress", at = @At("RETURN"))
+	//#endif
+	private void zr$inputContext(CallbackInfo ci) {
+		CapsLockInput.refresh();
+	}
+
+	/** Scrolling while zoomed zooms (instead of changing the hotbar slot). */
+	@Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
+	private void zr$scroll(long window, double dx, double dy, CallbackInfo ci) {
+		if (Compat.screen() == null && com.zrlauncher.client.replay.Replays.scroll(dy)) {
+			ci.cancel();
+			return;
+		}
+		if (Compat.screen() == null && ZrClient.features() != null && ZrClient.features().scroll(dy)) {
+			ci.cancel();
+		}
+	}
+
+	/**
+	 * Hotbar slot only (1.21.2+ picks the next slot here, after the spectator and screen branches).
+	 * Bundle scrolling and every open screen call {@code getNextScrollWheelSelection} on their own.
+	 */
+	//#if MC >= 1.21.2
+	@WrapOperation(method = "onScroll", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ScrollWheelHandler;getNextScrollWheelSelection(DII)I"))
+	private int zr$hotbarWrap(double wheel, int current, int limit, Operation<Integer> original) {
+		com.zrlauncher.client.config.ClientConfig config = ZrClient.config();
+		if (config == null || !config.hotbarScrollStop || limit != com.zrlauncher.client.feature.HotbarScroll.SLOTS) {
+			return original.call(wheel, current, limit);
+		}
+		return com.zrlauncher.client.feature.HotbarScroll.wheel(current, wheel, false);
+	}
+	//#endif
+
+	/** Dedicated chat target, or Shift + right-click on a message. */
+	private static boolean copyClicked(int button, int action) {
+		if (action != com.zrlauncher.mod.compat.KeyCodes.PRESS) {
+			return false;
+		}
+		double[] at = Compat.guiMouse();
+		return com.zrlauncher.mod.ChatCopyInput.click(button, at[0], at[1],
+				Compat.keyDown("key.keyboard.left.shift") || Compat.keyDown("key.keyboard.right.shift"));
+	}
+
+	private static boolean noticeClicked(int action) {
+		if (action != com.zrlauncher.mod.compat.KeyCodes.PRESS || Compat.screen() == null) {
+			return false;
+		}
+		double[] at = Compat.guiMouse();
+		return com.zrlauncher.client.notice.Notices.click(at[0], at[1]);
+	}
+
+	private static void pressed(int button, int action) {
+		Compat.mouseButton(button, action != com.zrlauncher.mod.compat.KeyCodes.RELEASE);
+		if (action == com.zrlauncher.mod.compat.KeyCodes.PRESS && Compat.screen() == null) {
+			ZrClient.mousePressed(Input.mouse(button));
+		}
+	}
+}

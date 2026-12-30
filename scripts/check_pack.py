@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Check that the committed Arctic Client pack is what the current mod source builds.
+"""Check that the committed Zr Client pack is what the current mod source builds.
 
 Usage: check_pack.py COMMITTED FRESH [--require JAR_SUFFIX:TEXT ...]
 
-The launcher embeds mod/dist/arctic-client.pack at compile time, so a pack that was not rebuilt
+The launcher embeds mod/dist/zr-client.pack at compile time, so a pack that was not rebuilt
 after a client change ships the old client (0.6.14 did). FRESH is a pack built by
 `python3 mod/build.py` from the same tree. The two are compared by content (every jar's files,
 by SHA-256; manifests are ignored because they carry build-host details), not by bytes, so LZMA or
 zip metadata differences never fail the check.
 
-`--require ArcticAgent.class:canSeeReplay` additionally fails if any packed jar holding a file
+`--require ZrAgent.class:canSeeReplay` additionally fails if any packed jar holding a file
 that ends in the first part lacks the text in it.
 """
 import hashlib
@@ -18,14 +18,14 @@ import lzma
 import struct
 import sys
 
-MAGIC = b"ARCTICPACK1\n"
+MAGIC = b"ZRPACK1\n"
 IGNORED = {"META-INF/MANIFEST.MF"}
 
 
 def load(path):
     raw = lzma.LZMADecompressor(format=lzma.FORMAT_ALONE).decompress(open(path, "rb").read())
     if not raw.startswith(MAGIC):
-        sys.exit(f"{path}: not an Arctic pack")
+        sys.exit(f"{path}: not an Zr pack")
     n = struct.unpack("<I", raw[len(MAGIC):len(MAGIC) + 4])[0]
     index = json.loads(raw[len(MAGIC) + 4:len(MAGIC) + 4 + n])
     at = len(MAGIC) + 4 + n
@@ -82,7 +82,7 @@ def main(argv):
                     if name.endswith(suffix) and data is not None and text not in data:
                         problems.append(f"{label} {build}: {name} lacks {text.decode()!r}")
     if problems:
-        print("The committed mod/dist/arctic-client.pack is stale. Rebuild it (python3 mod/build.py) and commit it:")
+        print("The committed mod/dist/zr-client.pack is stale. Rebuild it (python3 mod/build.py) and commit it:")
         for p in problems:
             print(f"  - {p}")
         return 1

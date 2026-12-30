@@ -30,7 +30,7 @@ MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 def fetch(url, path):
     if not os.path.exists(path):
         print("download", url)
-        req = urllib.request.Request(url, headers={"User-Agent": "arctic-mapgen"})
+        req = urllib.request.Request(url, headers={"User-Agent": "zr-mapgen"})
         with urllib.request.urlopen(req) as r, open(path, "wb") as f:
             f.write(r.read())
     return path

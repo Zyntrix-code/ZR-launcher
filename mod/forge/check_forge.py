@@ -1,6 +1,6 @@
 """Check the built Forge 1.8.9 jar's mixin hooks without starting the game.
 
-Usage (JDK on JAVA_HOME):  python mod/forge/check_forge.py [jar]      (default mod/dist/arctic-forge-1.8.9.jar)
+Usage (JDK on JAVA_HOME):  python mod/forge/check_forge.py [jar]      (default mod/dist/zr-forge-1.8.9.jar)
 Run after build_forge.py (mod/check.py forge-1.8.9 does both). Exit code 1 on any problem.
 
 Forge's patched game classes are not available to a static check (they only exist inside a running Forge),
@@ -77,11 +77,11 @@ def to_srg(desc, classes):
 
 
 def main():
-    jar = Path(sys.argv[1]) if len(sys.argv) > 1 else MOD / "dist" / "arctic-forge-1.8.9.jar"
+    jar = Path(sys.argv[1]) if len(sys.argv) > 1 else MOD / "dist" / "zr-forge-1.8.9.jar"
     if not jar.exists() or not FORGE_JAR.exists():
         sys.exit(f"build the Forge jar first (python3 mod/build.py 1.8.9 forge-1.8.9): {jar} / {FORGE_JAR} missing")
     with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(jar) as z:
-        mixins = [n for n in z.namelist() if n.startswith("com/arcticlauncher/legacy/mixin/") and n.endswith(".class")]
+        mixins = [n for n in z.namelist() if n.startswith("com/zrlauncher/legacy/mixin/") and n.endswith(".class")]
         z.extractall(tmp, mixins)
         forge_targets = set()
         by_class = {}

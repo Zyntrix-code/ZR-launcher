@@ -30,7 +30,7 @@ J = os.path.join(os.environ["JAVA_HOME"], "bin", "javap")
 gradle_home = os.environ.get("GRADLE_USER_HOME", os.path.expanduser("~/.gradle"))
 JAR = glob.glob(gradle_home + f"/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-legacy-intermediary-1-v2/{ver}-*/*.jar")[0]
 cache = {}
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src/main/java/com/arcticlauncher/legacy/mixin"))
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src/main/java/com/zrlauncher/legacy/mixin"))
 
 
 def members(cls):

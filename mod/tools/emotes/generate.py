@@ -12,7 +12,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 MOD = HERE.parents[1]
-ASSETS = MOD / 'core/src/main/resources/assets/arctic'
+ASSETS = MOD / 'core/src/main/resources/assets/zr'
 manifest = json.loads((HERE / 'manifest.json').read_text())
 rsvg = c.CDLL('librsvg-2.so.2')
 cairo = c.CDLL('libcairo.so.2')
@@ -67,7 +67,7 @@ assert index == manifest['total'] == 64
 ASSETS.mkdir(parents=True, exist_ok=True)
 atlas.save(ASSETS / 'emotes.png', optimize=True)
 (ASSETS / 'emotes.json').write_text(json.dumps(uv, indent=2) + '\n')
-java = MOD / 'core/src/main/java/com/arcticlauncher/client/feature/EmoteAtlas.java'
+java = MOD / 'core/src/main/java/com/zrlauncher/client/feature/EmoteAtlas.java'
 text = java.read_text()
 start, end = '// BEGIN GENERATED', '// END GENERATED'
 a, tail = text.split(start)

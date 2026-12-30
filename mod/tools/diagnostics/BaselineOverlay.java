@@ -6,7 +6,7 @@ import org.objectweb.asm.tree.*;
 
 /** Apply only diagnostics methods to shipped classes, preserving the packed baseline's behavior. */
 public final class BaselineOverlay {
-    private static final String DIAGNOSTICS = "com/arcticlauncher/client/CrashDiagnostics";
+    private static final String DIAGNOSTICS = "com/zrlauncher/client/CrashDiagnostics";
 
     private static ClassNode read(byte[] bytes) {
         ClassNode node = new ClassNode();
@@ -17,7 +17,7 @@ public final class BaselineOverlay {
     private static byte[] patch(String name, byte[] baseline, byte[] compiled) {
         ClassReader reader = new ClassReader(baseline);
         ClassNode node = read(baseline);
-        if (name.equals("com/arcticlauncher/client/ArcticClient.class")) {
+        if (name.equals("com/zrlauncher/client/ZrClient.class")) {
             for (String method : List.of("init", "frame")) {
                 MethodNode target = node.methods.stream().filter(m -> m.name.equals(method)).findFirst().orElseThrow();
                 target.instructions.insert(new MethodInsnNode(Opcodes.INVOKESTATIC, DIAGNOSTICS,
@@ -26,7 +26,7 @@ public final class BaselineOverlay {
         } else {
             ClassNode fresh = read(compiled);
             List<String> methods = name.endsWith("/ExitTrace.class")
-                    ? List.of("install") : List.of("arctic$stopStarted", "arctic$stopComplete");
+                    ? List.of("install") : List.of("zr$stopStarted", "zr$stopComplete");
             for (String method : methods) {
                 node.methods.removeIf(m -> m.name.equals(method));
                 node.methods.add(fresh.methods.stream().filter(m -> m.name.equals(method)).findFirst().orElseThrow());
@@ -43,10 +43,10 @@ public final class BaselineOverlay {
             for (ZipEntry entry : Collections.list(baseline.entries())) {
                 String name = entry.getName();
                 byte[] bytes = baseline.getInputStream(entry).readAllBytes();
-                if (name.equals("com/arcticlauncher/client/ArcticClient.class")
-                        || name.equals("com/arcticlauncher/mod/startup/ExitTrace.class")
-                        || name.equals("com/arcticlauncher/mod/mixin/ReplayFrameMixin.class")
-                        || name.equals("com/arcticlauncher/legacy/mixin/MinecraftClientReplayMixin.class")) {
+                if (name.equals("com/zrlauncher/client/ZrClient.class")
+                        || name.equals("com/zrlauncher/mod/startup/ExitTrace.class")
+                        || name.equals("com/zrlauncher/mod/mixin/ReplayFrameMixin.class")
+                        || name.equals("com/zrlauncher/legacy/mixin/MinecraftClientReplayMixin.class")) {
                     bytes = patch(name, bytes, compiled.getInputStream(compiled.getEntry(name)).readAllBytes());
                 }
                 ZipEntry target = new ZipEntry(name);
@@ -59,7 +59,7 @@ public final class BaselineOverlay {
                 if (!entry.getName().startsWith(DIAGNOSTICS) || !entry.getName().endsWith(".class")) continue;
                 if (baseline.getEntry(entry.getName()) != null) throw new IllegalStateException("Baseline already has diagnostics");
                 byte[] bytes = compiled.getInputStream(entry).readAllBytes();
-                if (new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1).contains("arctic.diagnostics.test"))
+                if (new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1).contains("zr.diagnostics.test"))
                     throw new IllegalStateException("Production diagnostics contains simulation hook");
                 ZipEntry target = new ZipEntry(entry.getName());
                 target.setTime(0);

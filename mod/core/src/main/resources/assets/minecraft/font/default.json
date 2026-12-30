@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "arctic:font/badge.png",
+      "file": "zr:font/badge.png",
       "height": 8,
       "ascent": 7,
       "chars": [
@@ -11,7 +11,7 @@
     },
     {
       "type": "bitmap",
-      "file": "arctic:font/badge_tab.png",
+      "file": "zr:font/badge_tab.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -20,7 +20,7 @@
     },
     {
       "type": "bitmap",
-      "file": "arctic:font/badge_ice_tile.png",
+      "file": "zr:font/badge_ice_tile.png",
       "height": 8,
       "ascent": 7,
       "chars": [
@@ -29,7 +29,7 @@
     },
     {
       "type": "bitmap",
-      "file": "arctic:font/badge_ice_tile_tab.png",
+      "file": "zr:font/badge_ice_tile_tab.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -38,7 +38,7 @@
     },
     {
       "type": "bitmap",
-      "file": "arctic:font/badge_line_tile.png",
+      "file": "zr:font/badge_line_tile.png",
       "height": 8,
       "ascent": 7,
       "chars": [
@@ -47,7 +47,7 @@
     },
     {
       "type": "bitmap",
-      "file": "arctic:font/badge_line_tile_tab.png",
+      "file": "zr:font/badge_line_tile_tab.png",
       "height": 9,
       "ascent": 8,
       "chars": [

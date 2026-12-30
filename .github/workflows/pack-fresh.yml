@@ -1,6 +1,6 @@
 name: Pack fresh
 
-# The launcher embeds the committed mod/dist/arctic-client.pack, so a client change that never got
+# The launcher embeds the committed mod/dist/zr-client.pack, so a client change that never got
 # its pack committed ships the old client (0.6.14 did). This rebuilds the pack from source on the
 # Ryzen 9 runner (a full build is heavy) and fails if the committed one is different. Runs when the
 # client's source or the pack changes, and before a release builds (release.yml calls it).
@@ -67,7 +67,7 @@ jobs:
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           BASE_REF: ${{ github.base_ref }}
         run: |
-          cp mod/dist/arctic-client.pack "$RUNNER_TEMP/committed.pack"
+          cp mod/dist/zr-client.pack "$RUNNER_TEMP/committed.pack"
           chmod +x mod/gradlew
           versions=$(.github/scripts/pick-mod-targets.sh)
           echo "Targets: $versions"
@@ -76,18 +76,18 @@ jobs:
           else
             python3 mod/build.py --versions "$versions" --base-pack "$RUNNER_TEMP/committed.pack" --jobs 4
           fi
-          cp mod/dist/arctic-client.pack "$RUNNER_TEMP/fresh.pack"
+          cp mod/dist/zr-client.pack "$RUNNER_TEMP/fresh.pack"
 
       - name: Compare with the committed pack
         # The agent's canSeeReplay check is what 0.6.14's stale pack lacked.
         run: |
           python3 -I scripts/check_pack.py "$RUNNER_TEMP/committed.pack" "$RUNNER_TEMP/fresh.pack" \
-            --require ArcticAgent.class:canSeeReplay
+            --require ZrAgent.class:canSeeReplay
 
       - name: Keep the fresh pack when it differs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: arctic-client-pack-fresh
-          path: mod/dist/arctic-client.pack
+          name: zr-client-pack-fresh
+          path: mod/dist/zr-client.pack
           retention-days: 7

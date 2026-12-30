@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.zrlauncher.ZrLauncher</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>ZR Launcher</name>
+  <summary>Play Minecraft and manage your instances, mods and worlds</summary>
+  <developer id="com.zrlauncher">
+    <name>Zr Launcher contributors</name>
+  </developer>
+  <description>
+    <p>ZR Launcher is an open-source Minecraft launcher with support for multiple
+    game versions, mod loaders, modpacks, skins and playing with friends.</p>
+    <p>Keep separate instances with their own mods and settings. Zr downloads
+    the Java runtime and game files each instance needs.</p>
+    <p>ZR Launcher is not affiliated with Mojang Studios or Microsoft.
+    NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  </description>
+  <launchable type="desktop-id">com.zrlauncher.ZrLauncher.desktop</launchable>
+  <provides><binary>zr-launcher</binary><binary>zr</binary></provides>
+  <url type="homepage">https://zrlauncher.com</url>
+  <url type="bugtracker">https://github.com/brksfrb/zr-launcher/issues</url>
+  <url type="vcs-browser">https://github.com/brksfrb/zr-launcher</url>
+  <releases><release version="@VERSION@" date="@DATE@"/></releases>
+</component>

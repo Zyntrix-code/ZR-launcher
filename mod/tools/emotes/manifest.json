@@ -1,7 +1,7 @@
 {
-  "title": "Arctic chat emotes",
+  "title": "Zr chat emotes",
   "total": 64,
-  "license": "Common glyphs are Twemoji (Twitter, CC-BY 4.0); attribution required in the repo. :arctic: is the official Arctic mark. :ice: is a custom crystal.",
+  "license": "Common glyphs are Twemoji (Twitter, CC-BY 4.0); attribution required in the repo. :zr: is the official Zr mark. :ice: is a custom crystal.",
   "groups": [
     {
       "id": "faces",
@@ -332,14 +332,14 @@
       ]
     },
     {
-      "id": "arctic",
-      "name": "Arctic",
+      "id": "zr",
+      "name": "Zr",
       "emotes": [
         {
-          "code": "arctic",
+          "code": "zr",
           "aliases": [],
-          "file": "arctic/arctic.svg",
-          "note": "official Arctic snowflake, brand blue #2EB1EC"
+          "file": "zr/zr.svg",
+          "note": "official Zr snowflake, brand blue #2EB1EC"
         },
         {
           "code": "snowflake",
@@ -351,7 +351,7 @@
         {
           "code": "ice",
           "aliases": [],
-          "file": "arctic/ice.svg",
+          "file": "zr/ice.svg",
           "note": "custom crystal, not Twemoji"
         },
         {

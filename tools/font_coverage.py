@@ -13,7 +13,7 @@ from pathlib import Path
 
 from i18n_check import ROOT, literals, strip_comments
 
-APP = ROOT / "crates" / "arctic-app"
+APP = ROOT / "crates" / "zr-app"
 RUST_UNICODE = re.compile(r"\\u\{([0-9a-fA-F_]+)\}")
 
 

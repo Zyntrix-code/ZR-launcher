@@ -3,12 +3,12 @@ set -euo pipefail
 
 tag=${1:?release tag required}
 required=(
-  arctic-launcher-windows-x64.exe arctic-windows-x64.exe
-  arctic-launcher-linux-x64 arctic-linux-x64 arctic-launcher-linux-x64.AppImage
+  zr-launcher-windows-x64.exe zr-windows-x64.exe
+  zr-launcher-linux-x64 zr-linux-x64 zr-launcher-linux-x64.AppImage
   THIRD_PARTY_NOTICES
 )
 case ${2:-} in
-  --with-macos) required+=(arctic-launcher-macos arctic-launcher-macos.zip arctic-macos) ;;
+  --with-macos) required+=(zr-launcher-macos zr-launcher-macos.zip zr-macos) ;;
   '') ;;
   *) printf 'Usage: %s <tag> [--with-macos]\n' "$0" >&2; exit 2 ;;
 esac
@@ -34,7 +34,7 @@ for sums in SHA256SUMS.txt SHA256SUMS-unsigned.txt; do
       failed = 1
     }
     function flatpak(name) {
-      return name == "arctic-launcher-linux-x64.flatpak" || name == "arctic.flatpakref" || name == "FLATPAK-SHA256SUMS.txt"
+      return name == "zr-launcher-linux-x64.flatpak" || name == "zr.flatpakref" || name == "FLATPAK-SHA256SUMS.txt"
     }
     FILENAME == ARGV[1] {
       if ($1 != "SHA256SUMS.txt" && $1 != "SHA256SUMS-unsigned.txt" && !flatpak($1))

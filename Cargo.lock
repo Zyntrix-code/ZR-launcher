@@ -315,159 +315,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "arctic-app"
-version = "0.7.0"
-dependencies = [
- "aes-gcm",
- "arboard",
- "arctic-core",
- "arctic-panorama",
- "arctic-share",
- "arctic-voice",
- "discord-rich-presence",
- "eframe",
- "egui_commonmark",
- "egui_commonmark_backend",
- "egui_extras",
- "html2text",
- "image",
- "ksni",
- "libc",
- "log",
- "lzma-rs",
- "memmap2",
- "open",
- "parking_lot",
- "percent-encoding",
- "png",
- "pulldown-cmark",
- "qrcode",
- "raw-window-handle",
- "rfd",
- "serde",
- "serde_json",
- "sevenz-rust2",
- "sha2",
- "skrifa",
- "tempfile",
- "tray-icon",
- "uuid 1.26.1",
- "windows",
- "windows-sys 0.61.2",
- "winresource",
- "xz2",
- "zip",
-]
-
-[[package]]
-name = "arctic-cli"
-version = "0.7.0"
-dependencies = [
- "arctic-core",
- "arctic-share",
- "clap",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "arctic-core"
-version = "0.7.0"
-dependencies = [
- "aes-gcm",
- "arctic-mesh",
- "arctic-panorama",
- "arctic-ping",
- "base64 0.23.1",
- "chrono",
- "dirs",
- "env_logger",
- "flate2",
- "getrandom 0.3.4",
- "gif",
- "hex",
- "junction",
- "libc",
- "log",
- "lzma-rs",
- "md-5",
- "open",
- "png",
- "regex",
- "rusqlite",
- "rustls-native-certs",
- "self-replace",
- "semver",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
- "ureq",
- "uuid 1.26.1",
- "windows",
- "windows-future",
- "windows-sys 0.61.2",
- "x11rb",
- "zeroize",
- "zip",
-]
-
-[[package]]
-name = "arctic-mesh"
-version = "0.7.0"
-dependencies = [
- "png",
- "serde_json",
-]
-
-[[package]]
-name = "arctic-panorama"
-version = "0.7.0"
-dependencies = [
- "image",
- "mp4",
- "openh264",
- "tempfile",
-]
-
-[[package]]
-name = "arctic-ping"
-version = "0.7.0"
-dependencies = [
- "base64 0.23.1",
- "serde_json",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "arctic-share"
-version = "0.7.0"
-dependencies = [
- "bytes",
- "data-encoding",
- "env_logger",
- "if-addrs",
- "iroh",
- "log",
- "socket2",
- "tokio",
-]
-
-[[package]]
-name = "arctic-voice"
-version = "0.7.0"
-dependencies = [
- "aes-gcm",
- "cpal",
- "getrandom 0.3.4",
- "log",
- "opus",
-]
-
-[[package]]
 name = "arrayvec"
 version = "0.7.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7926,6 +7773,159 @@ dependencies = [
  "crc32fast",
  "log",
  "simd-adler32",
+]
+
+[[package]]
+name = "zr-app"
+version = "0.7.1"
+dependencies = [
+ "aes-gcm",
+ "arboard",
+ "discord-rich-presence",
+ "eframe",
+ "egui_commonmark",
+ "egui_commonmark_backend",
+ "egui_extras",
+ "html2text",
+ "image",
+ "ksni",
+ "libc",
+ "log",
+ "lzma-rs",
+ "memmap2",
+ "open",
+ "parking_lot",
+ "percent-encoding",
+ "png",
+ "pulldown-cmark",
+ "qrcode",
+ "raw-window-handle",
+ "rfd",
+ "serde",
+ "serde_json",
+ "sevenz-rust2",
+ "sha2",
+ "skrifa",
+ "tempfile",
+ "tray-icon",
+ "uuid 1.26.1",
+ "windows",
+ "windows-sys 0.61.2",
+ "winresource",
+ "xz2",
+ "zip",
+ "zr-core",
+ "zr-panorama",
+ "zr-share",
+ "zr-voice",
+]
+
+[[package]]
+name = "zr-cli"
+version = "0.7.1"
+dependencies = [
+ "clap",
+ "log",
+ "serde",
+ "serde_json",
+ "zr-core",
+ "zr-share",
+]
+
+[[package]]
+name = "zr-core"
+version = "0.7.1"
+dependencies = [
+ "aes-gcm",
+ "base64 0.23.1",
+ "chrono",
+ "dirs",
+ "env_logger",
+ "flate2",
+ "getrandom 0.3.4",
+ "gif",
+ "hex",
+ "junction",
+ "libc",
+ "log",
+ "lzma-rs",
+ "md-5",
+ "open",
+ "png",
+ "regex",
+ "rusqlite",
+ "rustls-native-certs",
+ "self-replace",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "ureq",
+ "uuid 1.26.1",
+ "windows",
+ "windows-future",
+ "windows-sys 0.61.2",
+ "x11rb",
+ "zeroize",
+ "zip",
+ "zr-mesh",
+ "zr-panorama",
+ "zr-ping",
+]
+
+[[package]]
+name = "zr-mesh"
+version = "0.7.1"
+dependencies = [
+ "png",
+ "serde_json",
+]
+
+[[package]]
+name = "zr-panorama"
+version = "0.7.1"
+dependencies = [
+ "image",
+ "mp4",
+ "openh264",
+ "tempfile",
+]
+
+[[package]]
+name = "zr-ping"
+version = "0.7.1"
+dependencies = [
+ "base64 0.23.1",
+ "serde_json",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "zr-share"
+version = "0.7.1"
+dependencies = [
+ "bytes",
+ "data-encoding",
+ "env_logger",
+ "if-addrs",
+ "iroh",
+ "log",
+ "socket2",
+ "tokio",
+]
+
+[[package]]
+name = "zr-voice"
+version = "0.7.1"
+dependencies = [
+ "aes-gcm",
+ "cpal",
+ "getrandom 0.3.4",
+ "log",
+ "opus",
 ]
 
 [[package]]

@@ -30,7 +30,7 @@ class CallbackDescriptorTest(unittest.TestCase):
         for params in invalid + valid:
             with self.subTest(params=params):
                 source = f"""@Inject(method = "renderArmWithItem", at = @At("HEAD"), require = 0)
-private void arctic$start({params}) {{}}"""
+private void zr$start({params}) {{}}"""
                 problems = mixcheck.callback_problems(jar, cls, source, imports, {})
                 self.assertEqual(params in invalid, bool(problems))
 

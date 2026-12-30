@@ -1,7 +1,7 @@
-"""Write the motion blur post effects into the Arctic Client's built-in pack (26.1 and later).
+"""Write the motion blur post effects into the Zr Client's built-in pack (26.1 and later).
 
 Usage: python mod/tools/motion_blur.py
-Writes mod/versions/fabric/src/main/resources/resourcepacks/client/assets/arctic/...
+Writes mod/versions/fabric/src/main/resources/resourcepacks/client/assets/zr/...
 
 Two families:
 
@@ -21,7 +21,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "versions/fabric/src/main/resources/resourcepacks/client"
-ASSETS = ROOT / "assets/arctic"
+ASSETS = ROOT / "assets/zr"
 
 # Strength 1 (Low) to 4 (Max): how much of the previous frame stays where the picture is still.
 STRENGTHS = {1: 0.4, 2: 0.55, 3: 0.68, 4: 0.78}
@@ -161,7 +161,7 @@ def effect(shader, strength):
         "passes": [
             {
                 "vertex_shader": "minecraft:core/screenquad",
-                "fragment_shader": f"arctic:post/{shader}",
+                "fragment_shader": f"zr:post/{shader}",
                 "inputs": [
                     {"sampler_name": "In", "target": "minecraft:main"},
                     {"sampler_name": "Prev", "target": "previous"},
@@ -185,7 +185,7 @@ def smear_effect(shader):
         "passes": [
             {
                 "vertex_shader": "minecraft:core/screenquad",
-                "fragment_shader": f"arctic:post/{shader}",
+                "fragment_shader": f"zr:post/{shader}",
                 "inputs": [{"sampler_name": "In", "target": "minecraft:main", "bilinear": True}],
                 "output": "swap",
                 # Placeholders: the mod writes the real numbers every frame.
@@ -224,7 +224,7 @@ def main():
     # 1.21.6 (format 63) on: before 1.21.9 the game reads pack_format/supported_formats, after it
     # min_format/max_format.
     meta = {"pack": {
-        "description": "Arctic Client effects (motion blur)",
+        "description": "Zr Client effects (motion blur)",
         "pack_format": 63,
         "supported_formats": {"min_inclusive": 63, "max_inclusive": 1000},
         "min_format": 63,

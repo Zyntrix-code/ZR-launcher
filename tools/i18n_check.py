@@ -1,11 +1,11 @@
-"""Check that every piece of text the launcher and the Arctic Client show is localized.
+"""Check that every piece of text the launcher and the Zr Client show is localized.
 
 Usage (from anywhere):  python tools/i18n_check.py [--verbose] [--unused]
 
 What it checks, and fails on (exit code 1):
 
 1. **No raw text in the code.** Every string literal in the launcher's UI crate
-   (crates/arctic-app) and the mod (mod/core, mod/versions/*) that reads like text people see
+   (crates/zr-app) and the mod (mod/core, mod/versions/*) that reads like text people see
    (a capitalised word, a sentence, something ending in . ? ! or …) must be a translation call:
    `t!("key")`, `tf!("key", name = v)`, `tn!("key", n)` in Rust, `Lang.t("key")`,
    `Lang.plural("key", n)` in Java. Literals in logging, assertions, ids, paths, keys, URLs,
@@ -14,8 +14,8 @@ What it checks, and fails on (exit code 1):
    a whole file with `// i18n-ignore-file` in its first lines. tools/i18n_allow.txt lists
    brand and technical words that are never translated (one regex per line, matched whole).
 
-2. **Every key used exists in English.** `crates/arctic-app/locales/en/*.json` and
-   `mod/core/src/main/resources/assets/arctic/lang/en/*.json`; a plural key needs `.other`.
+2. **Every key used exists in English.** `crates/zr-app/locales/en/*.json` and
+   `mod/core/src/main/resources/assets/zr/lang/en/*.json`; a plural key needs `.other`.
 
 3. **Every language is complete.** Each language has every English key (no more, no less),
    with the same `{placeholders}`, no empty text, no key repeated across its files, and every
@@ -36,12 +36,12 @@ ALLOW_FILE = ROOT / "tools" / "i18n_allow.txt"
 
 # (name, source roots, catalog root, file suffix)
 SIDES = [
-    ("launcher", [ROOT / "crates" / "arctic-app" / "src"], ROOT / "crates" / "arctic-app" / "locales", ".rs"),
+    ("launcher", [ROOT / "crates" / "zr-app" / "src"], ROOT / "crates" / "zr-app" / "locales", ".rs"),
     (
         "mod",
         [ROOT / "mod" / "core" / "src" / "main" / "java"]
         + sorted((ROOT / "mod" / "versions").glob("*/src/main/java")),
-        ROOT / "mod" / "core" / "src" / "main" / "resources" / "assets" / "arctic" / "lang",
+        ROOT / "mod" / "core" / "src" / "main" / "resources" / "assets" / "zr" / "lang",
         ".java",
     ),
 ]
@@ -87,7 +87,7 @@ EXEMPT_CALLS = [
     r"\.getAsJsonArray\(", r"\.has\(", r"\.add\(\s*\"", r"\.addProperty\(", r"\.keyName\(", r"\.keyLabel\(",
     r"\.isKeyDown\(", r"\.physicalKeyDown\(", r"GameKey\.\w+\(", r"\.supportsGameWidget\(", r"\.openPage\(\s*\"",
     r"Menus\.(open|page)\(", r"\.ofNullable\(", r"String\.format\(\s*(java\.util\.)?Locale\.\w+,\s*\"[^\"]*%",
-    r"\bnew Thread\(", r"\.setName\(", r"@\w+\(", r"\bLegacyPlatform\.LOG", r"\bArcticMod\.LOG", r"\bArcticLegacy\.LOG",
+    r"\bnew Thread\(", r"\.setName\(", r"@\w+\(", r"\bLegacyPlatform\.LOG", r"\bZrMod\.LOG", r"\bZrLegacy\.LOG",
 ]
 EXEMPT_RE = re.compile("|".join(f"(?:{p})" for p in EXEMPT_CALLS))
 
@@ -114,7 +114,7 @@ NOT_TEXT = [
     re.compile(r"^[A-Za-z]:\\"),  # Windows paths
     re.compile(r"^\.?[A-Za-z0-9_-]+\.[a-z0-9]{1,5}$"),  # file names
     re.compile(r"^\{\w*\}$"),  # "{}" / "{name}" alone
-    re.compile(r"^(key\.|minecraft:|arctic:|assets/|textures/|com\.|net\.|java\.|org\.)"),
+    re.compile(r"^(key\.|minecraft:|zr:|assets/|textures/|com\.|net\.|java\.|org\.)"),
     re.compile(r"^%[-0-9.]*[sdf] ?[A-Za-z]{0,3}$"),  # printf specs, with a unit ("%.0f FPS", "%.1fx")
     re.compile(r"^[A-Z][a-z]?$"),  # a one- or two-letter label like "X", "Ab"
     re.compile(r"^\S*[/;\\]\S*$"),  # JVM descriptors, paths, "a/b"

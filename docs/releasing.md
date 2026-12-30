@@ -1,6 +1,6 @@
 # Releasing and auto-update
 
-The launcher updates itself from GitHub Releases of `brksfrb/arctic-launcher`.
+The launcher updates itself from GitHub Releases of `brksfrb/zr-launcher`.
 
 Flatpak installations update through the Linux software manager. Stable release
 publication also triggers the [Flatpak workflow](../packaging/flatpak/README.md),
@@ -12,10 +12,10 @@ feed using this repository's GitHub Pages site.
 1. Bump `version` in the root `Cargo.toml` (`[workspace.package]`) and commit.
 2. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`.
 3. `.github/workflows/release.yml` builds on Windows, Linux and macOS and publishes the
-   release: `arctic-launcher-windows-x64.exe`, `arctic-launcher-linux-x64`,
-   `arctic-launcher-macos.zip` (the app), `arctic-launcher-macos` (the program an update
-   replaces), the command line tools `arctic-windows-x64.exe`, `arctic-linux-x64` and
-   `arctic-macos`, and `SHA256SUMS.txt`. GitHub stores a `sha256:` digest for every asset,
+   release: `zr-launcher-windows-x64.exe`, `zr-launcher-linux-x64`,
+   `zr-launcher-macos.zip` (the app), `zr-launcher-macos` (the program an update
+   replaces), the command line tools `zr-windows-x64.exe`, `zr-linux-x64` and
+   `zr-macos`, and `SHA256SUMS.txt`. GitHub stores a `sha256:` digest for every asset,
    and the updater refuses assets without one.
 
 Running the workflow by hand (Actions → Release → Run workflow) builds everything without
@@ -35,8 +35,8 @@ comments in the release notes to change that. They stay invisible on GitHub.
 
 | Marker | Effect |
 |---|---|
-| `<!-- arctic:required -->` | Everyone below this version must update before playing |
-| `<!-- arctic:min-supported=0.2.0 -->` | Required only for users older than `0.2.0`; optional for everyone else |
+| `<!-- zr:required -->` | Everyone below this version must update before playing |
+| `<!-- zr:min-supported=0.2.0 -->` | Required only for users older than `0.2.0`; optional for everyone else |
 
 Use required updates for things like broken auth or security fixes.
 
@@ -44,7 +44,7 @@ Use required updates for things like broken auth or security fixes.
 
 1. A few seconds after start (if enabled, so opening isn't slowed down) and from
    *About → Check for updates*, the app calls
-   `GET /repos/brksfrb/arctic-launcher/releases`.
+   `GET /repos/brksfrb/zr-launcher/releases`.
 2. It picks the newest non-draft release above the running version that matches the channel.
 3. On **Update**, it streams the exe to `cache/updates/` and verifies SHA-256. It then
    swaps the running executable using `self_replace`, which works on Windows while the
@@ -68,7 +68,7 @@ updating" turns it off; the popup has "Don't show this again"). Write the notes 
 
 | Secret | Purpose |
 |---|---|
-| `ARCTIC_MSA_CLIENT_ID` | Arctic's own Azure client ID, baked into release builds (sign-in works once Mojang approves it) |
+| `ZR_MSA_CLIENT_ID` | Azure public-client ID baked into release builds; Mojang must approve it for Minecraft services |
 | `FLATPAK_GPG_PRIVATE_KEY` | Signs Flatpak app commits and the update repository; the public key is committed under `packaging/flatpak` |
 
 TODO: Authenticode code signing (keep the certificate in CI secrets; never commit `.pfx`).

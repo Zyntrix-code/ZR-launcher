@@ -6,7 +6,7 @@ On Windows, the launcher verifies its own executable with Authenticode's
 [WinVerifyTrust](https://learn.microsoft.com/en-us/windows/win32/api/wintrust/nf-wintrust-winverifytrust)
 policy. It checks the verified primary signer's full certificate subject and the
 SHA-256 fingerprint of its immediate issuing certificate in
-`crates/arctic-app/src/build_signature/windows.rs`.
+`crates/zr-app/src/build_signature/windows.rs`.
 
 The signed v0.6.6 launcher supplied these values.
 

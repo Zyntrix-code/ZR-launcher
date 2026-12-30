@@ -1,4 +1,4 @@
-"""run.py <ver 189|1211|263> <label> [--arctic JAR] [--polarium JAR] [--mode mp|sp] [--bots N] [--rd N] [--lat MS] [--cfg JSON]
+"""run.py <ver 189|1211|263> <label> [--zr JAR] [--polarium JAR] [--mode mp|sp] [--bots N] [--rd N] [--lat MS] [--cfg JSON]
  [--perf] [--delay S] [--extra JVMARGS]
 One real client start under Xvfb + llvmpipe; the join agent connects to a local offline server (mp) or opens a saved
 world (sp) once the game has settled, then logs frames/screens/stacks until 75 s after the player is in game.
@@ -8,7 +8,7 @@ import os, sys, pathlib, subprocess, shlex, uuid, hashlib, shutil, time, json, r
 W = pathlib.Path(os.environ.get('JOINPASS_WORK') or pathlib.Path(__file__).resolve().parent / 'joinpass-work')
 ap = argparse.ArgumentParser()
 ap.add_argument('ver'); ap.add_argument('label')
-ap.add_argument('--arctic'); ap.add_argument('--polarium'); ap.add_argument('--mode', default='mp')
+ap.add_argument('--zr'); ap.add_argument('--polarium'); ap.add_argument('--mode', default='mp')
 ap.add_argument('--bots', type=int, default=80); ap.add_argument('--rd', type=int, default=10)
 ap.add_argument('--lat', type=int, default=150); ap.add_argument('--cfg', default='{}')
 ap.add_argument('--perf', action='store_true', help='add the launcher performance mod set (modern)')
@@ -142,17 +142,17 @@ try:
                 if i < 12: cmd(f'scoreboard players set {n} kills {i * 3}')
     # ---- client ----
     game.mkdir(parents=True, exist_ok=True)
-    for d in ['mods', 'saves', 'logs', 'config/arctic', 'arctic', 'replays']:
+    for d in ['mods', 'saves', 'logs', 'config/zr', 'zr', 'replays']:
         shutil.rmtree(game / d, ignore_errors=True)
-    for f in ['config/arctic.json']:
+    for f in ['config/zr.json']:
         if (game / f).exists(): (game / f).unlink()
     (game / 'mods').mkdir()
-    if o.arctic: shutil.copy2(o.arctic, game / 'mods/arctic.jar')
+    if o.zr: shutil.copy2(o.zr, game / 'mods/zr.jar')
     if o.polarium: shutil.copy2(o.polarium, game / 'mods/polarium.jar')
     if o.perf and not OLD:
         src = pathlib.Path(os.environ.get('JOINPASS_INSTANCES') or W / 'instances') / V['inst'] / 'minecraft/mods'
         for jar in src.glob('*.jar'):
-            if jar.name not in ('arctic-mod.jar', 'polarium-arctic.jar'): shutil.copy2(jar, game / 'mods' / jar.name)
+            if jar.name not in ('zr-mod.jar', 'polarium-zr.jar'): shutil.copy2(jar, game / 'mods' / jar.name)
     if o.mode == 'sp':
         (game / 'saves').mkdir(exist_ok=True)
         shutil.copytree(srv / 'world-pristine', game / 'saves/joinworld')
@@ -160,10 +160,10 @@ try:
     opts += 'soundCategory_master:0.0\n' if OLD else 'soundCategory_master:0.0\nsimulationDistance:8\nonboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\ninactivityFpsLimit:"minimized"\n'
     opts += 'fancyGraphics:true\nao:2\n' if OLD else 'graphicsMode:1\nao:true\n'
     (game / 'options.txt').write_text(opts)
-    if o.arctic:
+    if o.zr:
         cfg = dict(DEFAULT_PRESET); cfg.update(json.loads(o.cfg))
-        (game / 'config').mkdir(exist_ok=True); (game / 'config/arctic.json').write_text(json.dumps(cfg))
-    a = [x for x in base if not x.startswith(('-Darctic.selftest=', '-Darctic.preload=', '-javaagent:', '-Xms', '-Xmx'))]
+        (game / 'config').mkdir(exist_ok=True); (game / 'config/zr.json').write_text(json.dumps(cfg))
+    a = [x for x in base if not x.startswith(('-Dzr.selftest=', '-Dzr.preload=', '-javaagent:', '-Xms', '-Xmx'))]
     if '-DFabricMcEmu=' in a:
         i = a.index('-DFabricMcEmu='); a[i:i + 2] = ['-DFabricMcEmu= net.minecraft.client.main.Main ']
     for key, val in [('--username', NAME), ('--uuid', uuid.UUID(bytes=hashlib.md5(('OfflinePlayer:' + NAME).encode()).digest(), version=3).hex),
@@ -176,8 +176,8 @@ try:
     jv = ['-Xms512M', '-Xmx2048M', '-javaagent:' + str(W / 'agent/joinagent.jar') + f'={out};{action};{delay * 1000};5',
           '-Djava.io.tmpdir=' + str(tmp)]
     jv += ['-Xloggc:' + str(out / 'gcjvm.log'), '-XX:+PrintGCDetails', '-XX:+PrintGCApplicationStoppedTime'] if OLD else ['-Xlog:gc*:file=' + str(out / 'gcjvm.log')]
-    if o.looks == 'fake': jv.append(f'-Darctic.cosmetics.url=http://127.0.0.1:{LOOKS_PORT}')
-    elif o.looks == 'off': jv.append('-Darctic.cosmetics.url=http://127.0.0.1:9')
+    if o.looks == 'fake': jv.append(f'-Dzr.cosmetics.url=http://127.0.0.1:{LOOKS_PORT}')
+    elif o.looks == 'off': jv.append('-Dzr.cosmetics.url=http://127.0.0.1:9')
     a[1:1] = jv + shlex.split(o.extra)
     if o.ver == '263': a += ['--graphicsBackend', 'opengl']
     (out / 'command.json').write_text(json.dumps(a, indent=1))
@@ -187,7 +187,7 @@ try:
     env = dict(os.environ, DISPLAY=display, LIBGL_ALWAYS_SOFTWARE='1', LP_NUM_THREADS='4', TMPDIR=str(tmp))
     if o.ver == '263': env.update(SDL_VIDEO_FORCE_EGL='1', MESA_GL_VERSION_OVERRIDE='4.6', MESA_GLSL_VERSION_OVERRIDE='460')
     if o.noop: env['GALLIUM_NOOP'] = '1'
-    env.pop('ARCTIC_SESSION', None); env.pop('ARCTIC_TOKEN', None)
+    env.pop('ZR_SESSION', None); env.pop('ZR_TOKEN', None)
     client = start(['taskset', '-c', '2-7'] + a, 'client', game, env=env)
     waitfor(out / 'DONE', '', proc=client, timeout=420)
     status = 'ok'

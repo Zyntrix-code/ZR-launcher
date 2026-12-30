@@ -8,7 +8,7 @@ at line 100 calls it for the selected non-English language. The initial
 English load and `/lang/languages.txt` load have already succeeded.
 This is not evidence of a missing English resource or a broken Knot jar.
 
-Arctic's shared settings (`shared::sync_options`) and captured defaults
+Zr's shared settings (`shared::sync_options`) and captured defaults
 copy `lang` verbatim between game versions. A modern `lang:en_us` therefore
 reaches a game that requires `en_US`. Pre-1.6 StringTranslate passes the
 missing resource stream to InputStreamReader without a null check.
@@ -58,25 +58,25 @@ Java 8u202, Legacy Fabric Loader 0.20.1, and no user mods.
 | 1.5.1, Knot | Not run | Main menu, `en_US` |
 | 1.5.2, pure vanilla LaunchWrapper | Not run | Main menu, `en_US` |
 
-Arctic Client currently has no target below 1.8.9 (`mod/targets.json`),
-so there is no separate 1.5.2 Arctic mod to validate. No versions were
+Zr Client currently has no target below 1.8.9 (`mod/targets.json`),
+so there is no separate 1.5.2 Zr mod to validate. No versions were
 removed. Other pre-1.6 releases use the same resource-layout detection;
 the live matrix is representative, not an exhaustive test of every release
 or snapshot. Windows 8.1 / Java 8u51 was not available for a native rerun.
 Headless audio initialization and the old S3 resource downloader emit
 nonfatal errors; the rendered main menus were verified in screenshots.
 
-To repeat: build `arctic-core` examples with `offline-accounts`; use an
-isolated `ARCTIC_DATA_DIR` and `loader_smoke fabric:1.5.2:0.20.1` (or the
+To repeat: build `zr-core` examples with `offline-accounts`; use an
+isolated `ZR_DATA_DIR` and `loader_smoke fabric:1.5.2:0.20.1` (or the
 other versions). Seed the resulting instance's `minecraft/options.txt`
 with `lang:en_us`, then run preparation again. Run the printed offline
 command from that game directory under Xvfb. For the pure vanilla case,
-disable performance, shaders, and Arctic Client in the isolated vanilla
+disable performance, shaders, and Zr Client in the isolated vanilla
 instance, then use `smoke_launch 1.5.2`. Never seed real user settings.
 
 Automated checks: `cargo fmt --check`,
-`cargo clippy -p arctic-core --all-targets --features offline-accounts -- -D warnings`,
-and `cargo test -p arctic-core --features offline-accounts` (442 passed).
+`cargo clippy -p zr-core --all-targets --features offline-accounts -- -D warnings`,
+and `cargo test -p zr-core --features offline-accounts` (442 passed).
 Tests cover language casing, unavailable/empty selections, preservation
 of unrelated settings, idempotence, absent options, resource-pack clients,
 and isolation of cached legacy profiles.

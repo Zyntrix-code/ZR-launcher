@@ -1,10 +1,10 @@
-# Request: sculpted 3D cosmetics in Arctic
+# Request: sculpted 3D cosmetics in Zr
 
 **Status (October 2026):** The constrained GLB path is implemented in the content server, launcher preview and game adapters, with sculpted items in the live catalog. This document remains the acceptance checklist for in-game alignment, lighting, motion and multi-player performance. Those visual checks are not complete for every item.
 
 ## Why
 
-Arctic's current cosmetic path loads Bedrock-style geometry made from bones and cubes. Per-face textures, thin cards, idle animation, and fullbright glow are useful, but they cannot reproduce a sculpted feather, curved shell, tapered horn, or continuous wing profile without stacking many boxes or using a flat painted plane. That is the gap seen in the wing and shoulder prototypes: a back view can look convincing while the side reveals a card, excess depth, or a misplaced attachment. More saturation, bloom, or motion alone will not fix the shape.
+Zr's current cosmetic path loads Bedrock-style geometry made from bones and cubes. Per-face textures, thin cards, idle animation, and fullbright glow are useful, but they cannot reproduce a sculpted feather, curved shell, tapered horn, or continuous wing profile without stacking many boxes or using a flat painted plane. That is the gap seen in the wing and shoulder prototypes: a back view can look convincing while the side reveals a card, excess depth, or a misplaced attachment. More saturation, bloom, or motion alone will not fix the shape.
 
 This document originally requested the mesh capability. The implementation now coexists with the cuboid catalog; the requirements below describe the intended quality bar and remaining verification.
 
@@ -26,10 +26,10 @@ Build one back-slot wing pair and one shoulder-slot item through the full path: 
 
 ## Places to review together
 
-- Server catalog and asset validation: `crates/arctic-cosmetics/src/content.rs` and `crates/arctic-cosmetics/src/routes/content.rs`.
-- Launcher catalog loading and 3D preview: `crates/arctic-core/src/cosmetic_models.rs` and `crates/arctic-app/src/ui/skins/`.
-- In-game parsing, caching, and rendering: `mod/core/src/main/java/com/arcticlauncher/client/looks/Cosmetics.java` and the Fabric and legacy cosmetic adapters.
-- Creator instructions and asset layout: `docs/content-guide.md` and `crates/arctic-cosmetics/assets/README.md` once the format is settled.
+- Server catalog and asset validation: `crates/zr-cosmetics/src/content.rs` and `crates/zr-cosmetics/src/routes/content.rs`.
+- Launcher catalog loading and 3D preview: `crates/zr-core/src/cosmetic_models.rs` and `crates/zr-app/src/ui/skins/`.
+- In-game parsing, caching, and rendering: `mod/core/src/main/java/com/zrlauncher/client/looks/Cosmetics.java` and the Fabric and legacy cosmetic adapters.
+- Creator instructions and asset layout: `docs/content-guide.md` and `crates/zr-cosmetics/assets/README.md` once the format is settled.
 
 ## Acceptance checks
 

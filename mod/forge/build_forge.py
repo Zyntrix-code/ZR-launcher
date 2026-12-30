@@ -1,7 +1,7 @@
-"""Build the Arctic Client for Forge 1.8.9.
+"""Build the Zr Client for Forge 1.8.9.
 
 Usage (JDK on JAVA_HOME):  python mod/forge/build_forge.py [--offline]
-Writes mod/dist/arctic-forge-1.8.9.jar.
+Writes mod/dist/zr-forge-1.8.9.jar.
 
 The client is written against Yarn names for Legacy Fabric. Forge 1.8.9 runs mods against SRG names
 (net/minecraft/client/Minecraft, func_71410_x...), so the Forge flavour of the legacy build (gradle
@@ -9,7 +9,7 @@ The client is written against Yarn names for Legacy Fabric. Forge 1.8.9 runs mod
 tiny-remapper, mixin annotations included, then packed with:
   - a few stand-in classes for the Fabric Loader calls the client makes (forge/shim),
   - Essential's build of Sponge Mixin for legacy Forge (with relocated Guava), and MixinExtras,
-  - a manifest that makes Forge load the jar as a mod and Mixin read arctic-legacy.mixins.json.
+  - a manifest that makes Forge load the jar as a mod and Mixin read zr-legacy.mixins.json.
 Everything downloaded is kept under mod/build/forge-cache.
 """
 import hashlib
@@ -74,14 +74,14 @@ MANIFEST = (
     "Manifest-Version: 1.0\r\n"
     "TweakClass: org.spongepowered.asm.launch.MixinTweaker\r\n"
     "TweakOrder: 0\r\n"
-    "MixinConfigs: arctic-legacy.mixins.json\r\n"
+    "MixinConfigs: zr-legacy.mixins.json\r\n"
     "ForceLoadAsMod: true\r\n"
     "\r\n"
 )
 MCMOD_INFO = (
-    '[{"modid": "arctic", "name": "Arctic Client", "version": "1.0.0", '
-    '"description": "Arctic Launcher\'s client: menus, HUD widgets, friends and more.", '
-    '"url": "https://arcticlauncher.com", "authorList": ["Arctic Launcher contributors"]}]\n'
+    '[{"modid": "zr", "name": "Zr Client", "version": "1.0.0", '
+    '"description": "Zr Launcher\'s client: menus, HUD widgets, friends and more.", '
+    '"url": "https://zrlauncher.com", "authorList": ["Zr Launcher contributors"]}]\n'
 )
 
 
@@ -92,7 +92,7 @@ def sha256(path):
 def download(url, tries=5):
     """GET url, retrying 429/5xx/timeouts/connection errors with exponential backoff (honors Retry-After)."""
     for attempt in range(1, tries + 1):
-        request = urllib.request.Request(url, headers={"User-Agent": "arctic-launcher-build"})
+        request = urllib.request.Request(url, headers={"User-Agent": "zr-launcher-build"})
         delay = min(2 ** attempt, 60)
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
@@ -184,7 +184,7 @@ def build():
     gradlew = MOD / ("gradlew.bat" if sys.platform == "win32" else "gradlew")
     run([str(gradlew), "-p", "versions/legacy", "build", "-q", f"-Pminecraft_version={MC}", f"-Pcovers={MC}",
          "-Pforge=true", f"-Pforge_jar={forge_jar.as_posix()}", *sys.argv[1:], "-PchatcopyDev=false"], cwd=MOD)
-    dev_jar = MOD / f"versions/legacy/build/devlibs/arctic-forge-{MC}-1.0.0-dev.jar"
+    dev_jar = MOD / f"versions/legacy/build/devlibs/zr-forge-{MC}-1.0.0-dev.jar"
 
     # 2. Remap Yarn -> SRG.
     tool_classes = CACHE / "remap-classes"
@@ -192,7 +192,7 @@ def build():
     named_mc = first(f"fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-legacy-intermediary-1-v2/"
                      f"{MC}-net.legacyfabric.yarn.1_8_9.{YARN_BUILD}/*.jar")
     sep = ";" if sys.platform == "win32" else ":"
-    remapped = CACHE / "arctic-srg.jar"
+    remapped = CACHE / "zr-srg.jar"
     # Tiny Remapper updates an existing zip, retaining removed development classes.
     remapped.unlink(missing_ok=True)
     run(["java", "-cp", sep.join([str(remapper_jar), str(tool_classes)]), "Remap", str(dev_jar), str(remapped),
@@ -204,7 +204,7 @@ def build():
 
     # 4. Pack.
     DIST.mkdir(exist_ok=True)
-    out = DIST / f"arctic-forge-{MC}.jar"
+    out = DIST / f"zr-forge-{MC}.jar"
     seen = set()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("META-INF/MANIFEST.MF", MANIFEST)

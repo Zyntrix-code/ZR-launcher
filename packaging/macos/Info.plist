@@ -7,9 +7,9 @@
 	<key>CFBundleDisplayName</key>
 	<string>ZR Launcher</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.arcticlauncher.launcher</string>
+	<string>com.zrlauncher.launcher</string>
 	<key>CFBundleExecutable</key>
-	<string>arctic-launcher</string>
+	<string>zr-launcher</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>

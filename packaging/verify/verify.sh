@@ -16,7 +16,7 @@ directory=${exe%/*}
 checksums=${2:-"$directory/SHA256SUMS-unsigned.txt"}
 normalized=$exe.unsigned
 
-work=$(mktemp -d "$directory/.arctic-verify.XXXXXXXX")
+work=$(mktemp -d "$directory/.zr-verify.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 stripped=$work/stripped
 osslsigncode remove-signature -in "$exe" -out "$stripped"
@@ -53,4 +53,4 @@ fi
 
 (set -o noclobber; cat "$stripped" > "$normalized")
 printf 'Checksum matches. Verify the GitHub attestation with:\n'
-printf 'gh attestation verify %q --repo brksfrb/arctic-launcher\n' "$normalized"
+printf 'gh attestation verify %q --repo brksfrb/zr-launcher\n' "$normalized"

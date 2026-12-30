@@ -67,11 +67,11 @@ class FillFromBase(unittest.TestCase):
             build.DIST, build.PACK = dist, dist / "out.pack"
             try:
                 def jar(name, text):
-                    with zipfile.ZipFile(dist / f"arctic-mod-{name}.jar", "w") as z:
+                    with zipfile.ZipFile(dist / f"zr-mod-{name}.jar", "w") as z:
                         z.writestr("dir/", "")
                         z.writestr("f.txt", text)
                 jar("a", "old a"), jar("b", "old b")
-                with zipfile.ZipFile(dist / "arctic-forge-1.8.9.jar", "w") as z:
+                with zipfile.ZipFile(dist / "zr-forge-1.8.9.jar", "w") as z:
                     z.writestr("f.txt", "forge")
                 build.pack(targets)
                 base = build.PACK.read_bytes()
@@ -91,7 +91,7 @@ class FillFromBase(unittest.TestCase):
             dist = Path(tmp)
             build.DIST, build.PACK = dist, dist / "out.pack"
             try:
-                with zipfile.ZipFile(dist / "arctic-mod-a.jar", "w") as z:
+                with zipfile.ZipFile(dist / "zr-mod-a.jar", "w") as z:
                     z.writestr("f.txt", "a")
                 build.pack([{"build": "a"}])
                 base = build.PACK.read_bytes()

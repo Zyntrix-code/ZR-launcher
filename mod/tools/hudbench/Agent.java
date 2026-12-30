@@ -7,7 +7,7 @@ public final class Agent {
   inst.appendToBootstrapClassLoaderSearch(new java.util.jar.JarFile(arg));
   inst.addTransformer(new ClassFileTransformer() {
    public byte[] transform(ClassLoader loader, String name, Class<?> c, ProtectionDomain domain, byte[] bytes) {
-    if (!name.equals("com/arcticlauncher/client/hud/Hud")) return null;
+    if (!name.equals("com/zrlauncher/client/hud/Hud")) return null;
     ClassReader r = new ClassReader(bytes); ClassWriter w = new ClassWriter(r, ClassWriter.COMPUTE_MAXS);
     r.accept(new ClassVisitor(Opcodes.ASM9, w) {
      public MethodVisitor visitMethod(int a, String n, String d, String s, String[] e) {

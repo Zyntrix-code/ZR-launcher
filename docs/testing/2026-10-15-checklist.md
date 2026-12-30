@@ -4,7 +4,7 @@ Needs a build with the new client pack (commits `02a9f95` to `d4b7d00`).
 Test on **26.3** and **1.8.9** at least; add 1.21.x and 1.16.5 if there's time.
 For each item: works / doesn't, the Minecraft version, and a screenshot or the log line if it fails.
 
-## A. In game (Arctic Client)
+## A. In game (Zr Client)
 
 | # | Do | Expect |
 |---|---|---|
@@ -24,7 +24,7 @@ For each item: works / doesn't, the Minecraft version, and a screenshot or the l
 
 | # | Do | Expect |
 |---|---|---|
-| B1 | Arctic menu → Chat History. Chat a few lines, search for a word | Lines are found, newest first, with times |
+| B1 | Zr menu → Chat History. Chat a few lines, search for a word | Lines are found, newest first, with times |
 | B2 | Type `diamond, trade, -spam` in the search | Lines with diamond or trade, without spam |
 | B3 | "Save as a filter", then HUD editor → add the "Filtered chat" widget, "Show" the filter | A small second chat on screen showing only matching lines |
 | B4 | Chat History → "Chat keeps": set 10000; paste/spam > 150 lines in chat, scroll up with the wheel / PageUp | You can scroll back past line 100 (vanilla stops at 100) |
@@ -56,12 +56,12 @@ For each item: works / doesn't, the Minecraft version, and a screenshot or the l
 | D10 | Vanilla running 26.2, press Play for 1.21.11 | A clear message "Vanilla is already running 26.2…", no file-in-use error |
 | D11 | Import world: "From other instances" | Instances of other profiles are listed too |
 | D12 | Set entity distance 200% in a 26.x instance, play a 1.8.9 instance, back to 26.x | Still 200% |
-| D13 | Instance with Forge: open its page | A card says the Arctic Client isn't on Forge yet |
+| D13 | Instance with Forge: open its page | A card says the Zr Client isn't on Forge yet |
 
 ## E. Cosmetics (the bug you reported)
 
-Two players on the **Flash Hosting** server, same version, both Arctic Client:
-1. Each opens Arctic menu → **Cosmetics Check** and sends me what it shows (all lines).
+Two players on the **Flash Hosting** server, same version, both Zr Client:
+1. Each opens Zr menu → **Cosmetics Check** and sends me what it shows (all lines).
 2. Each looks at the other; say whether skin, cape, and 3D cosmetics show.
 3. Press "Check in again now", wait 20 s, look again.
 Note: whether the friend is on a Vanilla or Fabric instance, any mods (Iris, Sodium...) and the

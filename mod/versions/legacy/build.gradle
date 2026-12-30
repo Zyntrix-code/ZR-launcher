@@ -155,10 +155,10 @@ tasks.register('preprocessJava') {
 }
 
 base {
-	archivesName = forge ? "arctic-forge-${mc}" : "arctic-mod-${mc}"
+	archivesName = forge ? "zr-forge-${mc}" : "zr-mod-${mc}"
 }
 
-// The shared Arctic Client core (Java 8) is compiled into this adapter.
+// The shared Zr Client core (Java 8) is compiled into this adapter.
 sourceSets {
 	main {
 		java.srcDirs = [preprocessedJava, '../../core/src/main/java']
@@ -200,7 +200,7 @@ processResources {
 			recipeBook: atLeast('1.12'),
 			// 1.8-only fixes (sign update chat spam, key presses reaching new screens).
 			mc18: !atLeast('1.9'),
-			// 1.8.9 and 1.9.4 have no chunk border view of their own: Arctic draws it.
+			// 1.8.9 and 1.9.4 have no chunk border view of their own: Zr draws it.
 			chunkOwn: !atLeast('1.10'),
 			// 1.9 and newer have the glow outline Team View uses.
 			teamGlow: atLeast('1.9'),
@@ -208,14 +208,14 @@ processResources {
 			forge: forge,
 	]
 	inputs.properties props
-	filesMatching(['fabric.mod.json', 'arctic-legacy.mixins.json']) {
+	filesMatching(['fabric.mod.json', 'zr-legacy.mixins.json']) {
 		expand props
 	}
 	// Modern-only resources (the smooth font pack).
 	exclude 'resourcepacks/**'
 	// The smooth font's Inter (and its licence), drawn by LegacySmoothFont.
 	from('../fabric/src/main/resources/resourcepacks/smooth_font') {
-		include 'assets/arctic/font/inter.ttf', 'OFL.txt'
+		include 'assets/zr/font/inter.ttf', 'OFL.txt'
 		into 'smooth_font'
 	}
 }
@@ -224,7 +224,7 @@ if (findProperty('chathit') == 'true') {
 	loom {
 		runs {
 			client {
-				vmArg '-Darctic.selftest=chathit'
+				vmArg '-Dzr.selftest=chathit'
 				vmArg '-Dorg.lwjgl.opengl.Display.allowSoftwareOpenGL=true'
 				programArg '--width'
 				programArg '1920'

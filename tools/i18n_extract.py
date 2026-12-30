@@ -518,18 +518,18 @@ def add_rust_import(text: str, macros: set[str]) -> tuple[str, bool]:
 
 
 def add_java_import(text: str) -> str:
-    if re.search(r"^package com\.arcticlauncher\.client;\s*$", text, re.M):
+    if re.search(r"^package com\.zrlauncher\.client;\s*$", text, re.M):
         return text
-    if re.search(r"^import com\.arcticlauncher\.client\.Lang;", text, re.M):
+    if re.search(r"^import com\.zrlauncher\.client\.Lang;", text, re.M):
         return text
     imports = list(re.finditer(r"^import [^\n]*;\s*$", text, re.M))
     if imports:
         last = imports[-1]
-        return text[: last.end()] + "\nimport com.arcticlauncher.client.Lang;" + text[last.end() :]
+        return text[: last.end()] + "\nimport com.zrlauncher.client.Lang;" + text[last.end() :]
     pkg = re.search(r"^package [^\n]*;\s*$", text, re.M)
     if pkg:
-        return text[: pkg.end()] + "\n\nimport com.arcticlauncher.client.Lang;" + text[pkg.end() :]
-    return "import com.arcticlauncher.client.Lang;\n" + text
+        return text[: pkg.end()] + "\n\nimport com.zrlauncher.client.Lang;" + text[pkg.end() :]
+    return "import com.zrlauncher.client.Lang;\n" + text
 
 
 def main() -> int:

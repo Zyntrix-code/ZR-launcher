@@ -9,7 +9,7 @@ Prints, per version, every hooked method, accessor, INVOKE target and
 @Shadow member that doesn't exist, and every INVOKE target the hooked method
 never calls, as well as mismatched @Inject callback descriptors. These can crash
 the game at startup or silently do nothing. Mixins excluded from the expanded
-arctic.mixins.json are skipped. Also rejects instance handlers at constructor
+zr.mixins.json are skipped. Also rejects instance handlers at constructor
 HEAD, which runs before super(). Exit code 1 if anything is wrong.
 """
 import glob
@@ -164,22 +164,22 @@ def active_mixins(version):
         with open(os.path.join(resources, "fabric.mod.json"), encoding="utf-8") as f:
             covers = json.load(f).get("depends", {}).get("minecraft", [])
         if version in covers:
-            with open(os.path.join(resources, "arctic.mixins.json"), encoding="utf-8") as f:
+            with open(os.path.join(resources, "zr.mixins.json"), encoding="utf-8") as f:
                 return set(json.load(f).get("client", []))
     except (OSError, ValueError):
         pass
-    jar = os.path.join(HERE, "..", "..", "dist", f"arctic-mod-{version}.jar")
+    jar = os.path.join(HERE, "..", "..", "dist", f"zr-mod-{version}.jar")
     if not os.path.isfile(jar):
         return None
     try:
         with zipfile.ZipFile(jar) as z:
-            return set(json.loads(z.read("arctic.mixins.json").decode("utf-8")).get("client", []))
+            return set(json.loads(z.read("zr.mixins.json").decode("utf-8")).get("client", []))
     except (KeyError, ValueError, zipfile.BadZipFile):
         return None
 
 
 def listed_without_class(version, src_dir):
-    """Mixins the version's expanded arctic.mixins.json lists whose class its sources don't make (a mixin
+    """Mixins the version's expanded zr.mixins.json lists whose class its sources don't make (a mixin
     file wrapped in //#if for other versions, but listed for all): Mixin throws ClassNotFoundException and
     the game dies at startup ("A mod crashed on startup")."""
     missing = []
@@ -257,7 +257,7 @@ def callback_problems(jar, cls, src, imports, consts):
 
 def check(version):
     jar_path = jar_for(version)
-    src_dir = os.path.join(build_dir(version), "build", "preprocessed", version, "java", "com", "arcticlauncher", "mod", "mixin")
+    src_dir = os.path.join(build_dir(version), "build", "preprocessed", version, "java", "com", "zrlauncher", "mod", "mixin")
     if not jar_path or not os.path.isdir(src_dir):
         print(f"{version}: compile it first (no named jar or preprocessed sources)")
         return 1
@@ -265,7 +265,7 @@ def check(version):
     listed = active_mixins(version)
     problems = []
     for name in listed_without_class(version, src_dir):
-        problems.append(f"{name}: listed in arctic.mixins.json but this version has no such class")
+        problems.append(f"{name}: listed in zr.mixins.json but this version has no such class")
     for path in sorted(glob.glob(os.path.join(src_dir, "*.java"))):
         f = os.path.basename(path)
         src = open(path, encoding="utf-8").read()

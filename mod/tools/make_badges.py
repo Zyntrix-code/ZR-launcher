@@ -1,4 +1,4 @@
-"""Rasterize the three picked badges. Style 0 is BrandMark (the official Arctic mark);
+"""Rasterize the three picked badges. Style 0 is BrandMark (the official Zr mark);
 ice and line still come from their SVG sources.
 
 SVG sources are reviewable beside this script. Picker art keeps the sheet's
@@ -16,7 +16,7 @@ from brand_mark import native
 
 MOD = Path(__file__).resolve().parents[1]
 ASSETS = MOD / 'core/src/main/resources/assets'
-ROOT = ASSETS / 'arctic'
+ROOT = ASSETS / 'zr'
 STYLES = [('badge', 0), ('badge_ice_tile', 1), ('badge_line_tile', 2)]
 providers = []
 for name, style in STYLES:
@@ -42,12 +42,12 @@ for name, style in STYLES:
             # The compatibility bitmap provider infers advance from the rightmost occupied texel.
             small.putpixel((size - 1, size // 2), (14, 165, 233, 1))
         small.save(ROOT / 'textures/font' / (font + '.png'))
-        bitmap = dict(type='bitmap', file='arctic:font/' + font + '.png', height=height, ascent=ascent, chars=['\uE000'])
+        bitmap = dict(type='bitmap', file='zr:font/' + font + '.png', height=height, ascent=ascent, chars=['\uE000'])
         # Default and the five allowlisted role spacers share the same advance.
         advances = {' ': 1, **{chr(0xE002 + role): height + 2 for role in range(6)}}
         contents = [bitmap, dict(type='space', advances=advances)]
         if name == 'badge' and not tab:
-            contents.insert(1, dict(type='bitmap', file='arctic:font/speaker.png', height=8, ascent=7, chars=['\uE001']))
+            contents.insert(1, dict(type='bitmap', file='zr:font/speaker.png', height=8, ascent=7, chars=['\uE001']))
         (ROOT / 'font' / (font + '.json')).write_text(json.dumps(dict(providers=contents), indent=2) + '\n')
         providers.append(dict(bitmap, chars=[chr(0xE0A0 + style + (0x10 if tab else 0))]))
 # Versions before 1.16 draw the player list's picture as a default-font character, and a text's shadow with the

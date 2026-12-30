@@ -1,12 +1,12 @@
-# Arctic Flatpak distribution
+# Zr Flatpak distribution
 
-The existing `brksfrb/arctic-launcher` repository owns both the source and the
+The existing `brksfrb/zr-launcher` repository owns both the source and the
 signed Flatpak feed, served by its GitHub Pages site. No separate source repository
 or Flathub app submission is needed. Flathub supplies the Freedesktop runtime only.
 
-Install: https://brksfrb.github.io/arctic-launcher/arctic.flatpakref
+Install: https://brksfrb.github.io/zr-launcher/zr.flatpakref
 
-Opening this file in a Flatpak-capable software manager installs Arctic and registers
+Opening this file in a Flatpak-capable software manager installs Zr and registers
 its update feed. Future stable releases appear in that software manager. Automatic
 installation follows the user's software-manager settings; command-line users can
 run `flatpak update`. The standalone `.flatpak` release asset also records the feed.
@@ -42,10 +42,10 @@ workflows run from the release tag. GitHub's initial `main`-only rule is insuffi
 
 ## Sandbox behavior
 
-App ID: `com.arcticlauncher.ArcticLauncher`, branch: `stable`, architecture: `x86_64`.
+App ID: `com.zrlauncher.ZrLauncher`, branch: `stable`, architecture: `x86_64`.
 The package downloads Java and game files under its own XDG data directory:
 
-`~/.var/app/com.arcticlauncher.ArcticLauncher/data/ArcticLauncher`
+`~/.var/app/com.zrlauncher.ZrLauncher/data/ZrLauncher`
 
 It has network access for downloads, sign-in, multiplayer and local game bridges;
 X11/Wayland, graphics and audio access for the launcher and Java games; and desktop
@@ -54,4 +54,4 @@ access to the user's home directory; automatic discovery of other launchers' dat
 therefore limited by the sandbox.
 
 The launcher's built-in executable replacement is disabled inside Flatpak. The CLI is
-available with `flatpak run --command=arctic com.arcticlauncher.ArcticLauncher`.
+available with `flatpak run --command=zr com.zrlauncher.ZrLauncher`.

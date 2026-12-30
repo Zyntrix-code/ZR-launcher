@@ -1,7 +1,7 @@
 """Compose a Yarn -> SRG mapping for Minecraft 1.8.9, to remap the Legacy Fabric build onto Forge.
 
 Forge 1.8.9 runs mods against SRG names (net/minecraft/client/Minecraft, func_71410_x, field_71439_g);
-the Arctic Client is written against Yarn. Both start from the obfuscated names, so:
+the Zr Client is written against Yarn. Both start from the obfuscated names, so:
 
     yarn tiny (official -> intermediary -> named)   joined from
     MCP joined.srg (official -> srg)

@@ -12,7 +12,7 @@ param(
 	# The certificate's thumbprint ("Open Source Developer Leyla Barlak", Certum, until 2027-10-07).
 	[string]$Thumbprint = "1CB4E723F6E1CE921BE5C2E6CBB7B22A131B57D4",
 	[string]$Timestamp = "http://time.certum.pl",
-	[string]$SiteRevalidate = "https://arcticlauncher.com/api/revalidate",
+	[string]$SiteRevalidate = "https://zrlauncher.com/api/revalidate",
 	# The release.yml run to check against; by default the newest run for the tag, finished or not
 	# (macOS may still be running: only the windows artifact of the build job is needed).
 	[string]$Run = ""
@@ -26,7 +26,7 @@ if (-not (Get-ChildItem Cert:\CurrentUser\My | Where-Object Thumbprint -eq $Thum
 	throw "Certificate $Thumbprint not found: connect SimplySign Desktop first"
 }
 
-$work = Join-Path ([IO.Path]::GetTempPath()) "arctic-sign-$Tag"
+$work = Join-Path ([IO.Path]::GetTempPath()) "zr-sign-$Tag"
 if (Test-Path $work) { Remove-Item -Recurse -Force $work }
 New-Item -ItemType Directory $work | Out-Null
 try {
@@ -97,14 +97,14 @@ try {
 
 	# The website caches GitHub's release data for an hour; ask it to refresh now. The token is
 	# kept outside the repos; without it the site catches up on its own within the hour.
-	$tokenFile = Join-Path $env:USERPROFILE ".arctic-release\site-revalidate-token"
+	$tokenFile = Join-Path $env:USERPROFILE ".zr-release\site-revalidate-token"
 	if (Test-Path $tokenFile) {
 		$token = (Get-Content $tokenFile -Raw).Trim()
 		try {
 			Invoke-RestMethod -Method Post -Uri $SiteRevalidate -Headers @{ Authorization = "Bearer $token" } | Out-Null
-			Write-Host "arcticlauncher.com refreshed"
+			Write-Host "zrlauncher.com refreshed"
 		} catch {
-			Write-Warning "arcticlauncher.com didn't refresh ($($_.Exception.Message)); it catches up within the hour"
+			Write-Warning "zrlauncher.com didn't refresh ($($_.Exception.Message)); it catches up within the hour"
 		}
 	}
 } finally {

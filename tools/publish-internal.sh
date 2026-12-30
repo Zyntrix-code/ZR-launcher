@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build an internal test build of the launcher (Windows x64 + Linux x64) and publish it to the
-# Arctic server's internal channel, which only accounts with the Internal Tester role can see.
+# Zr server's internal channel, which only accounts with the Internal Tester role can see.
 #
 #   tools/publish-internal.sh VERSION [NOTES]
 #
@@ -10,17 +10,17 @@
 #
 # Environment:
 #   INTERNAL_ADMIN_KEY_FILE  (required) file holding the server's admin key; never printed.
-#   INTERNAL_SERVER          server base URL (default: https://cosmetics.arcticlauncher.com).
+#   INTERNAL_SERVER          server base URL (default: https://cosmetics.zrlauncher.com).
 #   INTERNAL_BY              who published it (default: git user.name).
 #   INTERNAL_OS              platforms to build and upload (default: "windows linux").
-#   INTERNAL_REBUILD_PACK=1  rebuild the Arctic Client pack (python3 mod/build.py) first; else the
-#                            exe bundles the mod/dist/arctic-client.pack in this checkout.
-#   ARCTIC_MSA_CLIENT_ID or ARCTIC_MSA_CLIENT_ID_FILE
+#   INTERNAL_REBUILD_PACK=1  rebuild the Zr Client pack (python3 mod/build.py) first; else the
+#                            exe bundles the mod/dist/zr-client.pack in this checkout.
+#   ZR_MSA_CLIENT_ID or ZR_MSA_CLIENT_ID_FILE
 #                            the public Azure client ID baked in for Microsoft sign-in.
 #   CARGO_TARGET_DIR         build folder (default: target/ in the repository).
 #
-# The version goes in through ARCTIC_INTERNAL_VERSION at build time (see APP_VERSION in
-# crates/arctic-core/src/lib.rs); Cargo.toml, Cargo.lock and the public release flow are untouched.
+# The version goes in through ZR_INTERNAL_VERSION at build time (see APP_VERSION in
+# crates/zr-core/src/lib.rs); Cargo.toml, Cargo.lock and the public release flow are untouched.
 set -euo pipefail
 
 die() {
@@ -54,18 +54,18 @@ fi
 KEY_FILE=${INTERNAL_ADMIN_KEY_FILE:-}
 [ -n "$KEY_FILE" ] || die "set INTERNAL_ADMIN_KEY_FILE to the file holding the admin key"
 [ -r "$KEY_FILE" ] && [ -s "$KEY_FILE" ] || die "INTERNAL_ADMIN_KEY_FILE is not a readable, non-empty file"
-SERVER=${INTERNAL_SERVER:-https://cosmetics.arcticlauncher.com}
+SERVER=${INTERNAL_SERVER:-https://cosmetics.zrlauncher.com}
 SERVER=${SERVER%/}
 BY=${INTERNAL_BY:-$(git config user.name || echo "${USER:-unknown}")}
 PLATFORMS=${INTERNAL_OS:-windows linux}
 
-if [ -z "${ARCTIC_MSA_CLIENT_ID:-}" ] && [ -n "${ARCTIC_MSA_CLIENT_ID_FILE:-}" ]; then
-    ARCTIC_MSA_CLIENT_ID=$(tr -d '\r\n' <"$ARCTIC_MSA_CLIENT_ID_FILE")
+if [ -z "${ZR_MSA_CLIENT_ID:-}" ] && [ -n "${ZR_MSA_CLIENT_ID_FILE:-}" ]; then
+    ZR_MSA_CLIENT_ID=$(tr -d '\r\n' <"$ZR_MSA_CLIENT_ID_FILE")
 fi
-if [ -n "${ARCTIC_MSA_CLIENT_ID:-}" ]; then
-    export ARCTIC_MSA_CLIENT_ID
+if [ -n "${ZR_MSA_CLIENT_ID:-}" ]; then
+    export ZR_MSA_CLIENT_ID
 else
-    echo "publish-internal: warning: no ARCTIC_MSA_CLIENT_ID; Microsoft sign-in won't work in this build" >&2
+    echo "publish-internal: warning: no ZR_MSA_CLIENT_ID; Microsoft sign-in won't work in this build" >&2
 fi
 
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
@@ -74,10 +74,10 @@ fi
 
 TARGET=${CARGO_TARGET_DIR:-$ROOT/target}
 export CARGO_TARGET_DIR=$TARGET
-export ARCTIC_INTERNAL_VERSION=$VERSION
+export ZR_INTERNAL_VERSION=$VERSION
 
 if [ "${INTERNAL_REBUILD_PACK:-}" = 1 ]; then
-    echo "== Arctic Client pack"
+    echo "== Zr Client pack"
     python3 mod/build.py
 fi
 
@@ -95,18 +95,18 @@ build() {
         (
             # Use the target rustflags in .cargo/config.toml, as release.yml does.
             unset RUSTFLAGS CARGO_ENCODED_RUSTFLAGS
-            cargo xwin build --release --locked --target x86_64-pc-windows-msvc -p arctic-app 2>&1 |
+            cargo xwin build --release --locked --target x86_64-pc-windows-msvc -p zr-app 2>&1 |
                 tee "$TARGET/internal-xwin.log"
         )
         if grep -q "could not embed exe icon" "$TARGET/internal-xwin.log"; then
             die "the Windows exe has no icon"
         fi
-        ARTIFACT="$TARGET/x86_64-pc-windows-msvc/release/arctic-launcher.exe"
+        ARTIFACT="$TARGET/x86_64-pc-windows-msvc/release/zr-launcher.exe"
         ;;
     linux)
         echo "== Linux x64 ($VERSION)"
-        cargo build --release --locked -p arctic-app
-        ARTIFACT="$TARGET/release/arctic-launcher"
+        cargo build --release --locked -p zr-app
+        ARTIFACT="$TARGET/release/zr-launcher"
         ;;
     *) die "unknown platform '$1' in INTERNAL_OS (windows, linux)" ;;
     esac

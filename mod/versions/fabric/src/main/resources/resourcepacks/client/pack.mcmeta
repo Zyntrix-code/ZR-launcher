@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "Arctic Client effects (motion blur)",
+    "description": "Zr Client effects (motion blur)",
     "pack_format": 63,
     "supported_formats": {
       "min_inclusive": 63,

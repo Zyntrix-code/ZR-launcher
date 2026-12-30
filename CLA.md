@@ -2,9 +2,9 @@
 
 Version 2.0, 2026-12-09
 
-Thank you for your interest in contributing to Arctic Launcher. This agreement
+Thank you for your interest in contributing to Zr Launcher. This agreement
 (the "Agreement") is between you (the "Contributor") and Burak Yilmaz (brksfrb),
-the maintainer of Arctic Launcher (the "Maintainer").
+the maintainer of Zr Launcher (the "Maintainer").
 
 ## 1. Definitions
 

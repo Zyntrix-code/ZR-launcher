@@ -63,14 +63,14 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $env:ARCTIC_SIGNED_EXE = Join-Path $env:RUNNER_TEMP "arctic-launcher-v0.6.6.exe"
-          curl.exe --fail --location --retry 3 --output $env:ARCTIC_SIGNED_EXE https://github.com/brksfrb/arctic-launcher/releases/download/v0.6.6/arctic-launcher-windows-x64.exe
+          $env:ZR_SIGNED_EXE = Join-Path $env:RUNNER_TEMP "zr-launcher-v0.6.6.exe"
+          curl.exe --fail --location --retry 3 --output $env:ZR_SIGNED_EXE https://github.com/brksfrb/zr-launcher/releases/download/v0.6.6/zr-launcher-windows-x64.exe
           if ($LASTEXITCODE -ne 0) { throw "Could not download the signed launcher fixture" }
-          $digest = (Get-FileHash $env:ARCTIC_SIGNED_EXE -Algorithm SHA256).Hash
+          $digest = (Get-FileHash $env:ZR_SIGNED_EXE -Algorithm SHA256).Hash
           if ($digest -ne "37fb8840325d67cd1ac319a463b1653b3af833bf4db087cea1125fe5891ec651") {
             throw "Signed launcher fixture checksum changed"
           }
-          cargo test -p arctic-app --locked authenticode_accepts_the_official_publisher_and_rejects_tampering -- --ignored
+          cargo test -p zr-app --locked authenticode_accepts_the_official_publisher_and_rejects_tampering -- --ignored
 
   # Mojang's Java runtimes ship ucrtbase.dll and api-ms-win-*.dll, which the named copy no longer
   # writes (security tools flag that). Prove Java still starts from the named copy without them.
@@ -117,11 +117,11 @@ jobs:
       - name: Start Java from the named copy
         shell: bash
         env:
-          ARCTIC_RUNTIME_DIR: ${{ runner.temp }}/mojang/${{ matrix.runtime }}
-          ARCTIC_HELLO_DIR: ${{ runner.temp }}/hello
-        run: cargo test -p arctic-core --locked named_runtime_without_system_dlls_starts_java -- --ignored --nocapture
+          ZR_RUNTIME_DIR: ${{ runner.temp }}/mojang/${{ matrix.runtime }}
+          ZR_HELLO_DIR: ${{ runner.temp }}/hello
+        run: cargo test -p zr-core --locked named_runtime_without_system_dlls_starts_java -- --ignored --nocapture
 
-  # Every text the launcher and the Arctic Client show is localized, every language complete.
+  # Every text the launcher and the Zr Client show is localized, every language complete.
   i18n:
     if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'ready') }}
     runs-on: ubuntu-latest
@@ -363,8 +363,8 @@ jobs:
           fi
           exit "$status"
         env:
-          ARCTIC_GRADLE_FLAGS: ${{ inputs.gradle }}
-          ARCTIC_GRADLE_WARM_CACHE: ${{ steps.extract-warm.outcome == 'success' || steps.shared-cache.outputs.cache-matched-key != '' || steps.target-cache.outputs.cache-matched-key != '' }}
+          ZR_GRADLE_FLAGS: ${{ inputs.gradle }}
+          ZR_GRADLE_WARM_CACHE: ${{ steps.extract-warm.outcome == 'success' || steps.shared-cache.outputs.cache-matched-key != '' || steps.target-cache.outputs.cache-matched-key != '' }}
       - name: Probe a game class
         if: ${{ always() && inputs.probe != '' }}
         env:
@@ -403,8 +403,8 @@ jobs:
       - run: python3 mod/check.py forge-1.8.9
       - uses: actions/upload-artifact@v4
         with:
-          name: arctic-forge-1.8.9
-          path: mod/dist/arctic-forge-1.8.9.jar
+          name: zr-forge-1.8.9
+          path: mod/dist/zr-forge-1.8.9.jar
           if-no-files-found: error
       - *save-target-cache
 

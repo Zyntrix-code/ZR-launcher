@@ -16,4 +16,4 @@ are collected unless the separate agent is explicitly supplied.
 Use the same scene, HUD slots, GUI scale, replay settings and JVM for both jars.
 The shared CPU allocation bench is `mod/gradlew -p mod/core test --tests
 '*HudCostTest'`, with a Gradle init script setting the test JVM system property
-`arctic.hud.bench=true` and `testLogging.showStandardStreams=true`.
+`zr.hud.bench=true` and `testLogging.showStandardStreams=true`.

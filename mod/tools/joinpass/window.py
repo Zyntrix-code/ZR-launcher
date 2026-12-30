@@ -1,4 +1,4 @@
-"""window.py <run> <from_s> <to_s> [N] [--incl PATTERN]: client-thread profile between times relative to in-game (leaf + inclusive Arctic/Polarium + inclusive top-level game phases)."""
+"""window.py <run> <from_s> <to_s> [N] [--incl PATTERN]: client-thread profile between times relative to in-game (leaf + inclusive Zr/Polarium + inclusive top-level game phases)."""
 import os, sys, evs, csv, pathlib, collections
 W = pathlib.Path(os.environ.get('JOINPASS_WORK') or pathlib.Path(__file__).resolve().parent / 'joinpass-work') / 'runs'
 run, a, b = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]); N = int(sys.argv[4]) if len(sys.argv) > 4 and not sys.argv[4].startswith('--') else 30

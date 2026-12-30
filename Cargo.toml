@@ -1,14 +1,14 @@
 [workspace]
 resolver = "3"
-members = ["crates/arctic-core", "crates/arctic-panorama", "crates/arctic-ping", "crates/arctic-voice", "crates/arctic-app", "crates/arctic-cli", "crates/arctic-share", "crates/arctic-mesh"]
+members = ["crates/zr-core", "crates/zr-panorama", "crates/zr-ping", "crates/zr-voice", "crates/zr-app", "crates/zr-cli", "crates/zr-share", "crates/zr-mesh"]
 
 [workspace.package]
-version = "0.7.0"
+version = "0.7.1"
 edition = "2024"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/brksfrb/arctic-launcher"
-homepage = "https://arcticlauncher.com"
-authors = ["Arctic Launcher contributors"]
+repository = "https://github.com/Zyntrix-code/ZR-launcher"
+homepage = "https://github.com/Zyntrix-code/ZR-launcher"
+authors = ["Zr Launcher contributors"]
 
 # Dependencies (zip, inflate, JSON) optimized even in dev builds: reading
 # thousands of mod jars when importing is otherwise very slow.

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ZR Launcher
+Comment=Play Minecraft and manage your instances, mods and worlds
+Exec=zr-launcher
+Icon=com.zrlauncher.ZrLauncher
+Terminal=false
+Categories=Game;
+Keywords=Minecraft;Launcher;Mods;Fabric;
+StartupWMClass=com.zrlauncher.ZrLauncher

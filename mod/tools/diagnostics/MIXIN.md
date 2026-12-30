@@ -12,12 +12,12 @@ modified Mixin ClassNode. Selected configs' `mixinMapping` entries provide the
 other target mixins without asking plugins or repeating selection. Unsupported
 Mixin internals are reported as unavailable rather than guessed.
 
-Reports distinguish the main JVM thread, Arctic preload threads, and other
+Reports distinguish the main JVM thread, Zr preload threads, and other
 threads, with the actual thread name. They include cache state, preloader start
 state, successful replay, and attempted/completed plugin callbacks and
 shouldApply decisions (including a replay that stopped partway through).
 
-Raw stderr and `arctic-mixin-failure.txt` preserve failures even when the
+Raw stderr and `zr-mixin-failure.txt` preserve failures even when the
 preloader swallows them or subsequent logging evicts them. The sidecar is next
 to the instance-specific hang sidecar, including portal launches. It retains
 the first three distinct failed classes plus the latest class, up to 512 KiB;
@@ -40,12 +40,12 @@ print(gzip.decompress(base64.b64decode(encoded_line)).decode())
 Validation uses the Gradle core tests, Fabric build/tests, `mod/check.py` for
 26.3/1.20.1/1.18.2, and the workspace Rust checks. To test a specific Loader's
 bytecode guard without starting Minecraft, set
-`ARCTIC_DIAGNOSTICS_LOADER_JAR=/path/to/fabric-loader.jar` for the Fabric Gradle
+`ZR_DIAGNOSTICS_LOADER_JAR=/path/to/fabric-loader.jar` for the Fabric Gradle
 test task. Tests inspect the real transformed delegate and execute a fixture that checks
 successful byte identity, no success-side report, swallowed preloader failures,
 and original error identity even on diagnostics I/O failure.
 
-For the embedded client pack, `mixin_overlay.py` overlays only ArcticAgent,
+For the embedded client pack, `mixin_overlay.py` overlays only ZrAgent,
 MixinReplay, Preloader, and MixinFailureDiagnostics class families onto the
 unmerged crash-diagnostics pack. It verifies all other entries in all 32
 variants remain byte-identical, including the older clients without this agent.

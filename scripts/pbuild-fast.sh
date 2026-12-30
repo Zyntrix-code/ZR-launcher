@@ -16,7 +16,7 @@ PACK_VERSIONS=${PACK_VERSIONS:-1.8.9 26.2}
 for v in $PACK_VERSIONS; do
   [[ $v =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "bad PACK_VERSIONS name: $v" >&2; exit 2; }
 done
-REPO=${REPO:-/home/claude/repos/arctic-launcher}
+REPO=${REPO:-/home/claude/repos/zr-launcher}
 WORK=/home/claude/work-tmp
 mkdir -p "$WORK" /home/claude/out
 exec 9>"$WORK/pbuild.lock"
@@ -25,7 +25,7 @@ flock 9   # held until this script exits, covering the exe copy too
 W=$(mktemp -d -p "$WORK" "pbuild-$N-XXXX")
 export CARGO_TARGET_DIR=$WORK/pbuild-target
 mkdir -p "$CARGO_TARGET_DIR"
-export ARCTIC_GRADLE_FLAGS="--offline --no-daemon"   # picked up by mod/build.py
+export ZR_GRADLE_FLAGS="--offline --no-daemon"   # picked up by mod/build.py
 cleanup() {
   git -C "$REPO" worktree remove --force "$W" 2>/dev/null || rm -rf "$W"
 }
@@ -34,11 +34,11 @@ trap cleanup EXIT
 git -C "$REPO" fetch -q origin "$B" main
 git -C "$REPO" worktree add -q --detach "$W" "origin/$B"
 cd "$W"
-sed -i 's/const PERSONAL_BUILD: bool = false/const PERSONAL_BUILD: bool = true/' crates/arctic-core/src/update/mod.rs
-grep -q "const PERSONAL_BUILD: bool = true" crates/arctic-core/src/update/mod.rs   # fail if the sed missed
-git show origin/main:mod/dist/arctic-client.pack > "$W/base.pack"
+sed -i 's/const PERSONAL_BUILD: bool = false/const PERSONAL_BUILD: bool = true/' crates/zr-core/src/update/mod.rs
+grep -q "const PERSONAL_BUILD: bool = true" crates/zr-core/src/update/mod.rs   # fail if the sed missed
+git show origin/main:mod/dist/zr-client.pack > "$W/base.pack"
 python3 mod/build.py --jobs 2 --versions "$PACK_VERSIONS" --base-pack "$W/base.pack"
 
-cargo xwin build --release --locked --target x86_64-pc-windows-msvc -p arctic-app
-cp "$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/arctic-launcher.exe" "/home/claude/out/$N-personal.exe"
+cargo xwin build --release --locked --target x86_64-pc-windows-msvc -p zr-app
+cp "$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/zr-launcher.exe" "/home/claude/out/$N-personal.exe"
 echo "built /home/claude/out/$N-personal.exe"

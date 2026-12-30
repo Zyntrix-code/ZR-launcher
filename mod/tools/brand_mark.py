@@ -1,4 +1,4 @@
-"""The official Arctic snowflake raster (same pixels as BrandMark.java / icon_raster.rs)."""
+"""The official Zr snowflake raster (same pixels as BrandMark.java / icon_raster.rs)."""
 import math
 from PIL import Image
 

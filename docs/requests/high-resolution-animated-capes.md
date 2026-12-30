@@ -27,9 +27,9 @@ The [cape art pack](cape-art-pack/README.md) contains ten finished visual studie
 
 ## Places to review together
 
-- Service validation and upload limits: `crates/arctic-cosmetics/src/images.rs` and `routes.rs`.
-- Launcher cape validation, download limits, and preview texture loading: `crates/arctic-core/src/cosmetics.rs` and `crates/arctic-app/src/ui/skins/`.
-- In-game validation, playback timing, HTTP limit, and frame splitting: `mod/core/src/main/java/com/arcticlauncher/client/looks/Looks.java`, `Http.java`, and the Fabric and legacy platform adapters.
+- Service validation and upload limits: `crates/zr-cosmetics/src/images.rs` and `routes.rs`.
+- Launcher cape validation, download limits, and preview texture loading: `crates/zr-core/src/cosmetics.rs` and `crates/zr-app/src/ui/skins/`.
+- In-game validation, playback timing, HTTP limit, and frame splitting: `mod/core/src/main/java/com/zrlauncher/client/looks/Looks.java`, `Http.java`, and the Fabric and legacy platform adapters.
 - Catalog metadata, import text, and `docs/content-guide.md`, so creators know the supported dimensions, duration, timing, alpha layout, and byte limits.
 - Look/presence metadata and settings for the per-cape animation choice, with a designated still texture for each animated cape. The published cape hash should resolve to the wearer's chosen state for older clients too.
 

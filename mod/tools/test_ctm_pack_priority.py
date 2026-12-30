@@ -50,14 +50,14 @@ def check(version):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(source)
 
-        adapter = MOD / "versions/fabric/src/main/java/com/arcticlauncher/mod/GlassResources.java"
-        write("com/arcticlauncher/mod/GlassResources.java", preprocess(adapter.read_text(), version))
+        adapter = MOD / "versions/fabric/src/main/java/com/zrlauncher/mod/GlassResources.java"
+        write("com/zrlauncher/mod/GlassResources.java", preprocess(adapter.read_text(), version))
         for name in ("GlassPacks", "GlassTiles"):
-            source = MOD / f"core/src/main/java/com/arcticlauncher/client/ctm/{name}.java"
-            write(f"com/arcticlauncher/client/ctm/{name}.java", source.read_text())
-        write("com/arcticlauncher/mod/GlassCtm.java", "package com.arcticlauncher.mod; class GlassCtm { static boolean available(){return true;} static void reloading(){} static int tileCount(){return 47;} }")
-        write("com/arcticlauncher/mod/ArcticMod.java", "package com.arcticlauncher.mod; class ArcticMod { static final Log LOG=new Log(); static class Log { void info(String s,Object... args){} } }")
-        write("com/arcticlauncher/mod/GlassImages.java", "package com.arcticlauncher.mod; class GlassImages { static net.minecraft.resources.Identifier id(String s){return new net.minecraft.resources.Identifier(s);} }")
+            source = MOD / f"core/src/main/java/com/zrlauncher/client/ctm/{name}.java"
+            write(f"com/zrlauncher/client/ctm/{name}.java", source.read_text())
+        write("com/zrlauncher/mod/GlassCtm.java", "package com.zrlauncher.mod; class GlassCtm { static boolean available(){return true;} static void reloading(){} static int tileCount(){return 47;} }")
+        write("com/zrlauncher/mod/ZrMod.java", "package com.zrlauncher.mod; class ZrMod { static final Log LOG=new Log(); static class Log { void info(String s,Object... args){} } }")
+        write("com/zrlauncher/mod/GlassImages.java", "package com.zrlauncher.mod; class GlassImages { static net.minecraft.resources.Identifier id(String s){return new net.minecraft.resources.Identifier(s);} }")
         write("net/minecraft/resources/Identifier.java", """package net.minecraft.resources;
 public class Identifier {
  final String name; public Identifier(String s){name=s;}
@@ -80,18 +80,18 @@ public class Resource implements AutoCloseable {
                    "if(failListing)throw new IllegalStateException(\"broken listing\"); java.util.List<Identifier> out=new java.util.ArrayList<>(); for(Identifier id:data.keySet()) if(id.getPath().startsWith(p) && filter.test(id.getPath())) out.add(id); return out;}")
         write("net/minecraft/server/packs/resources/ResourceManager.java", """package net.minecraft.server.packs.resources;
 import java.util.*; import net.minecraft.resources.Identifier;
-public class ResourceManager implements com.arcticlauncher.mod.GlassResources.ActivePacks {
+public class ResourceManager implements com.zrlauncher.mod.GlassResources.ActivePacks {
  public final Map<Identifier,byte[]> data=new HashMap<>(); public final Map<Identifier,String> owners=new HashMap<>();
  public boolean failListing; public final Set<Identifier> broken=new HashSet<>();
- public List<String> arctic$packNames(){return Arrays.asList("base","server");}
+ public List<String> zr$packNames(){return Arrays.asList("base","server");}
  public static class Pack { final String name; Pack(String n){name=n;} public String getName(){return name;} public String packId(){return name;} }
- public java.util.stream.Stream<Pack> listPacks(){return arctic$packNames().stream().map(Pack::new);}
+ public java.util.stream.Stream<Pack> listPacks(){return zr$packNames().stream().map(Pack::new);}
  public Resource getResource(Identifier id){if(broken.contains(id))throw new IllegalStateException("broken rule"); return new Resource(data.get(id),owners.get(id));}
  public Resource getResourceOrThrow(Identifier id){return getResource(id);}
  public """ + listing + "\n}")
         write("TestPriority.java", """
-import com.arcticlauncher.mod.GlassResources;
-import com.arcticlauncher.client.ctm.GlassPacks;
+import com.zrlauncher.mod.GlassResources;
+import com.zrlauncher.client.ctm.GlassPacks;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.*;
 public class TestPriority {

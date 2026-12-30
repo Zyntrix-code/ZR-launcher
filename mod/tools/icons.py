@@ -1,7 +1,7 @@
-"""Render the Arctic Client's mod icons: white line icons, 64x64 PNGs.
+"""Render the Zr Client's mod icons: white line icons, 64x64 PNGs.
 
 Usage: python mod/tools/icons.py [--preview out.png]
-Writes mod/core/src/main/resources/assets/arctic/icons/<name>.png.
+Writes mod/core/src/main/resources/assets/zr/icons/<name>.png.
 
 Most icons are Lucide icons (https://lucide.dev, ISC license, see
 icon-svg/LICENSE-lucide.txt), kept in icon-svg/lucide/ so this runs offline;
@@ -16,7 +16,7 @@ from pathlib import Path
 import resvg_py
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "core/src/main/resources/assets/arctic/icons"
+OUT = ROOT.parent / "core/src/main/resources/assets/zr/icons"
 LUCIDE = ROOT / "icon-svg/lucide"
 LUCIDE_URL = "https://unpkg.com/lucide-static@1.48.0/icons/{}.svg"
 SIZE = 64

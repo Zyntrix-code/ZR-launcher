@@ -12,36 +12,36 @@
 ## Build
 
 ```sh
-git clone https://github.com/brksfrb/arctic-launcher
-cd arctic-launcher
-cargo build --release -p arctic-app -p arctic-cli
+git clone https://github.com/brksfrb/zr-launcher
+cd zr-launcher
+cargo build --release -p zr-app -p zr-cli
 ```
 
 This produces:
 
 | Binary | Windows | Linux |
 |---|---|---|
-| Launcher | `target/release/arctic-launcher.exe` | `target/release/arctic-launcher` |
-| Command line | `target/release/arctic.exe` | `target/release/arctic` |
+| Launcher | `target/release/zr-launcher.exe` | `target/release/zr-launcher` |
+| Command line | `target/release/zr.exe` | `target/release/zr` |
 
-Run the launcher directly with `cargo run --release -p arctic-app`.
+Run the launcher directly with `cargo run --release -p zr-app`.
 
 **macOS app:** build both kinds of Mac, then make the universal, ad-hoc signed
-`Arctic Launcher.app` (zipped in `dist/`):
+`Moon Launcher.app` (zipped in `dist/`):
 
 ```sh
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
-cargo build --release -p arctic-app -p arctic-cli --target aarch64-apple-darwin
-cargo build --release -p arctic-app -p arctic-cli --target x86_64-apple-darwin
+cargo build --release -p zr-app -p zr-cli --target aarch64-apple-darwin
+cargo build --release -p zr-app -p zr-cli --target x86_64-apple-darwin
 packaging/macos/make-app.sh 0.2.0
 ```
 
 On Apple Silicon, Minecraft versions before 1.19 (whose graphics libraries have no arm64 build)
 run through Rosetta with Intel Java; newer ones run natively.
 
-### The Arctic Client
+### The Zr Client
 
-The launcher embeds `mod/dist/arctic-client.pack` (all the client's jars in one ~1 MB file),
+The launcher embeds `mod/dist/zr-client.pack` (all the client's jars in one ~1 MB file),
 which is committed, so the steps above don't need Java. The client is a shared core (`mod/core`, Java 8, no Minecraft code) plus one
 adapter source tree for every Fabric version (`mod/versions/fabric`), where version
 differences sit in `//#if MC >= 26.2` … `//#else` … `//#endif` blocks that the build
@@ -70,9 +70,9 @@ plus a few renames in `versions/fabric/build.gradle`. Use those rather than the 
 directly in shared code, and the older targets keep compiling. Features a version can't
 support are switched off per version in `build.gradle`'s mixin config properties.
 
-Launch an instance with `ARCTIC_COSMETICS_URL=http://127.0.0.1:8080` set to point the
+Launch an instance with `ZR_COSMETICS_URL=http://127.0.0.1:8080` set to point the
 client and the launcher at a local cosmetics server. Adding
-`-Darctic.selftest=true` to the instance's JVM arguments makes the client screenshot each
+`-Dzr.selftest=true` to the instance's JVM arguments makes the client screenshot each
 of its screens and quit, which is handy after changing an adapter.
 
 The Cosmetics screen's player and the pictures on its cards are not drawn by the game: the
@@ -80,15 +80,15 @@ core draws them itself (`looks/Doll`, `Raster`, `DollStudio`: the player model f
 skin, the cape, and the cosmetics through the same `CuboidModel`/`MeshDraw` code the world
 uses) and hands each finished picture to the adapter as a texture (`Platform.pixels`). So
 there is no entity or world behind it, it shows on the title screen, and every version gets
-the same picture. With development-scene jars, `-Darctic.selftest=cosmetics` opens the
-screen from the title screen, screenshots its tabs, wears `-Darctic.selftest.wear=id,id`
-(and `-Darctic.selftest.cape=id`) and quits.
+the same picture. With development-scene jars, `-Dzr.selftest=cosmetics` opens the
+screen from the title screen, screenshots its tabs, wears `-Dzr.selftest.wear=id,id`
+(and `-Dzr.selftest.cape=id`) and quits.
 
 ### D4 menu test switch
 
 In the test launcher, open the Minecraft instance's settings and add
-`-Darctic.d4.fancy=true` to **Extra JVM arguments**. Start the instance with the Arctic
-menu style selected. The switch enables Inter and smooth edges on Arctic menus
+`-Dzr.d4.fancy=true` to **Extra JVM arguments**. Start the instance with the Zr
+menu style selected. The switch enables Inter and smooth edges on Zr menus
 for that run.
 
 In a world, press Right Shift to open the HUD editor, then select Mods. Click a
@@ -108,11 +108,11 @@ CI runs these on every push.
 
 ## Development tips
 
-- `ARCTIC_DATA_DIR=<dir>` keeps a dev build's data away from your real installation. A
+- `ZR_DATA_DIR=<dir>` keeps a dev build's data away from your real installation. A
   `portable.txt` next to the executable does the same, using `./data`.
-- `cargo run -p arctic-core --example smoke_launch -- latest --spawn` downloads and starts a
+- `cargo run -p zr-core --example smoke_launch -- latest --spawn` downloads and starts a
   version and prints timings.
-- `arctic -v …` shows the launcher's log on stderr.
+- `zr -v …` shows the launcher's log on stderr.
 
 ## Microsoft sign-in in your build
 

@@ -19,7 +19,7 @@ A curated **Extras** catalog: Settings → *Optional mods*, per instance, shown 
 It is a data file (`assets/extras.json`), not code, so adding a mod is one entry.
 
 Each entry: Modrinth slug, one-line "why you'd want it", category, and flags
-(`client_only`, `needs`, `conflicts_with_arctic`). Dependencies are installed by the existing
+(`client_only`, `needs`, `conflicts_with_zr`). Dependencies are installed by the existing
 resolver (Fabric API, Cloth Config, YACL, Kotlin are never shown, they come along).
 An entry is hidden when Modrinth has no build for the instance's Minecraft version, so the
 list is always honest.
@@ -35,7 +35,7 @@ list is always honest.
 | Maps | Xaero's Minimap (for people who prefer it to ours; turns ours off when installed) |
 
 **Left out on purpose**
-- Things Arctic already does: Zoomify (Zoom), Gamma Utils (Fullbright), FPS - Display, BetterF3
+- Things Zr already does: Zoomify (Zoom), Gamma Utils (Fullbright), FPS - Display, BetterF3
   (our HUD), Freelook, Dynamic Crosshair, Cape Provider (our capes), Custom Cursor.
 - Server-side mods (VMP, Lithostitched, Alternate Current, WorldEdit...).
 - Libraries (they arrive as dependencies).
@@ -43,7 +43,7 @@ list is always honest.
 
 **UI**: a popup with category tabs, a switch per mod, an "all recommended" button, and a size
 note. Each switch installs/removes one jar through the normal mod index, so nothing is hidden
-from the Mods page. CLI: `arctic extras list|add|remove`.
+from the Mods page. CLI: `zr extras list|add|remove`.
 
 ### Open questions
 1. Xaero's Minimap and ours both on screen is silly. OK to switch ours off automatically?
@@ -107,7 +107,7 @@ The menu background is drawn procedurally with flat fills and a few gradient ban
 why it looks pixelated and banded, and it cannot be art-directed.
 
 ### Design: image themes with a tiny animation vocabulary
-A theme is a folder: `assets/arctic/themes/<id>/theme.json` plus PNG/WebP layers.
+A theme is a folder: `assets/zr/themes/<id>/theme.json` plus PNG/WebP layers.
 
 ```json
 {
@@ -144,7 +144,7 @@ exact layer list and file names the renderer expects. Until art arrives, the exi
 procedural scenery stays as the fallback theme.
 
 ### Open questions
-1. Keep the current four menu styles (Arctic, Aurora, Classic, Vanilla) as the *panel* style,
+1. Keep the current four menu styles (Zr, Aurora, Classic, Vanilla) as the *panel* style,
    and make themes only the *backdrop*? (Recommended: two independent choices.)
 
 ---
@@ -152,7 +152,7 @@ procedural scenery stays as the fallback theme.
 ## 4. Resource packs screen (in game)
 
 ### Today
-- Minecraft's own screen. Arctic's tab lists packs with on/off, order arrows, Apply, and now
+- Minecraft's own screen. Zr's tab lists packs with on/off, order arrows, Apply, and now
   groups. Browsing Modrinth is a second view.
 
 ### Problems

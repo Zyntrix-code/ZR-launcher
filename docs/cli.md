@@ -1,27 +1,27 @@
-# Command line (`arctic`)
+# Command line (`zr`)
 
-`arctic.exe` is a headless companion to the launcher. It uses the same data folder,
+`zr.exe` is a headless companion to the launcher. It uses the same data folder,
 accounts, settings and downloads as the GUI, so you can script installs and launches,
 make desktop shortcuts, or run Minecraft on a machine you only reach over SSH.
 
 ```powershell
-arctic launch                       # latest release as the active account
-arctic launch 1.21.4
-arctic launch latest --account Alex --memory 6G --wait
-arctic launch --instance fabric     # an instance, with its own version and mods
-arctic open --launch 1.20.1         # open the launcher window and start 1.20.1
+zr launch                       # latest release as the active account
+zr launch 1.21.4
+zr launch latest --account Alex --memory 6G --wait
+zr launch --instance fabric     # an instance, with its own version and mods
+zr open --launch 1.20.1         # open the launcher window and start 1.20.1
 ```
 
-Download `arctic-windows-x64.exe` or `arctic-linux-x64` from the
-[latest release](https://github.com/brksfrb/arctic-launcher/releases/latest) and put it on
-your `PATH` as `arctic`.
+Download `zr-windows-x64.exe` or `zr-linux-x64` from the
+[latest release](https://github.com/brksfrb/zr-launcher/releases/latest) and put it on
+your `PATH` as `zr`.
 
 ## Global options
 
 | Option | Meaning |
 |---|---|
-| `-p, --profile <NAME>` | Work in this profile instead of the active one (also `ARCTIC_PROFILE`) |
-| `--data-dir <DIR>` | Use another data folder (also `ARCTIC_DATA_DIR`) |
+| `-p, --profile <NAME>` | Work in this profile instead of the active one (also `ZR_PROFILE`) |
+| `--data-dir <DIR>` | Use another data folder (also `ZR_DATA_DIR`) |
 | `--json` | Machine-readable output: one JSON object per line on stdout |
 | `-v, --verbose` | Print launcher log messages to stderr |
 
@@ -30,10 +30,10 @@ exit code.
 
 ## Commands
 
-### `arctic versions`
+### `zr versions`
 
 ```text
-arctic versions [--all] [--installed] [-n <LIMIT>]
+zr versions [--all] [--installed] [-n <LIMIT>]
 ```
 
 Lists releases, newest first. `--all` includes snapshots and old alpha/beta versions.
@@ -46,13 +46,13 @@ Lists releases, newest first. `--all` includes snapshots and old alpha/beta vers
 
 JSON: `{"id","type","released","installed","latest"}` per version.
 
-### `arctic install [VERSION]`
+### `zr install [VERSION]`
 
 Downloads everything a version needs (Java runtime, libraries, assets) without starting it.
 It uses the same parallel downloader as the launcher. `VERSION` may be an id, `latest`
 (default) or `latest-snapshot`.
 
-### `arctic launch [VERSION] [options]`
+### `zr launch [VERSION] [options]`
 
 Downloads whatever is missing, then starts Minecraft.
 
@@ -69,27 +69,27 @@ Downloads whatever is missing, then starts Minecraft.
 | `-w, --wait` | Stay attached: print the game log, exit with the game's code |
 | `--dry-run` | Prepare everything and print the command line (token redacted) |
 
-Without `--wait`, the game is started **detached**: it keeps running after `arctic` exits,
+Without `--wait`, the game is started **detached**: it keeps running after `zr` exits,
 and its output goes to `profiles\<profile>\logs\game-vanilla.log`. Microsoft sessions are refreshed
 automatically when needed.
 
-### `arctic instances`
+### `zr instances`
 
 ```text
-arctic instances list
-arctic instances create <NAME> [--version <VERSION>] [--loader <LOADER>] [--loader-version <V>]
-arctic instances show <INSTANCE>
-arctic instances edit <INSTANCE> [--name N] [--version V] [--loader L] [--loader-version V]
+zr instances list
+zr instances create <NAME> [--version <VERSION>] [--loader <LOADER>] [--loader-version <V>]
+zr instances show <INSTANCE>
+zr instances edit <INSTANCE> [--name N] [--version V] [--loader L] [--loader-version V]
     [--memory 4G|default] [--icon classic|stellar|dendrite|plate|star|crystal] [--color #rrggbb|default]
-    [--arctic-client on|off] [--java PATH|default] [--jvm-args "FLAGS"] [--performance on|off] [--shaders on|off]
+    [--zr-client on|off] [--java PATH|default] [--jvm-args "FLAGS"] [--performance on|off] [--shaders on|off]
     [--game-dir FOLDER|default [--keep-files]]
-arctic instances remove <INSTANCE>
+zr instances remove <INSTANCE>
 ```
 
 `edit` changes only what's given. Changing the version or loader picks the newest stable
-loader build unless `--loader-version` says otherwise. The built-in Arctic instance follows
+loader build unless `--loader-version` says otherwise. The built-in Zr instance follows
 the version picked to play, so its version and loader can't be pinned (make another instance).
-It always plays with the Arctic Client; `--arctic-client` is for Fabric, Quilt and Forge
+It always plays with the Zr Client; `--zr-client` is for Fabric, Quilt and Forge
 instances (Vanilla instances stay vanilla).
 
 `--loader` is `vanilla` (default), `fabric`, `quilt`, `neoforge` or `forge`. Without
@@ -102,28 +102,28 @@ it is, for one that already holds a game. `default` brings it back inside the in
 A game folder elsewhere is left alone when the instance is removed.
 
 ```text
-arctic instances create "Fabric" --version 26.3 --loader fabric
-Created Fabric (Fabric 0.19.5, Minecraft 26.3). Start it with: arctic launch --instance fabric
+zr instances create "Fabric" --version 26.3 --loader fabric
+Created Fabric (Fabric 0.19.5, Minecraft 26.3). Start it with: zr launch --instance fabric
 ```
 
 JSON (`list`): `{"id","name","version","loader","loader_version"}` per instance.
 
-### `arctic mods`
+### `zr mods`
 
 Mods come from [Modrinth](https://modrinth.com) and are matched to the instance's
 Minecraft version and loader. Required dependencies are installed too.
 
 ```text
-arctic mods search <QUERY> --instance <INSTANCE> [-n <LIMIT>]
-arctic mods install <SLUG_OR_ID> --instance <INSTANCE>
-arctic mods list --instance <INSTANCE>
-arctic mods toggle <FILE> on|off --instance <INSTANCE>
-arctic mods remove <FILE> --instance <INSTANCE>
-arctic mods check --instance <INSTANCE>
+zr mods search <QUERY> --instance <INSTANCE> [-n <LIMIT>]
+zr mods install <SLUG_OR_ID> --instance <INSTANCE>
+zr mods list --instance <INSTANCE>
+zr mods toggle <FILE> on|off --instance <INSTANCE>
+zr mods remove <FILE> --instance <INSTANCE>
+zr mods check --instance <INSTANCE>
 ```
 
 ```text
-arctic mods install sodium-extra --instance fabric
+zr mods install sodium-extra --instance fabric
 Installed Sodium Extra 0.6.1
 Installed Sodium 0.6.13 (dependency)
 ```
@@ -138,73 +138,73 @@ with the fixes the launcher offers, and exits with 1 when it finds any. The laun
 the same check when you press Play. JSON: one `{"event":"clash","problem","fixes"}` each,
 or `{"event":"clean"}`.
 
-### `arctic modpacks`
+### `zr modpacks`
 
 ```text
-arctic modpacks search [QUERY] [-n <LIMIT>]
-arctic modpacks install <SLUG_OR_ID | FILE.mrpack>
+zr modpacks search [QUERY] [-n <LIMIT>]
+zr modpacks install <SLUG_OR_ID | FILE.mrpack>
 ```
 
 Each modpack becomes a new instance with its loader, mods and config.
 
 ```text
-arctic modpacks install fabulously-optimized
-Installed Fabulously Optimized (Fabric 26.3). Start it with: arctic launch --instance fabulously-optimized
+zr modpacks install fabulously-optimized
+Installed Fabulously Optimized (Fabric 26.3). Start it with: zr launch --instance fabulously-optimized
 ```
 
-### `arctic skins`
+### `zr skins`
 
 Your skin library (the skins in the launcher's Cosmetics tab) and the community gallery.
 
 ```text
-arctic skins list
-arctic skins add <PNG> [--name N] [--model classic|slim]
-arctic skins rename <SKIN> <NAME> | model <SKIN> classic|slim | remove <SKIN> | export <SKIN> <PNG>
-arctic skins wear <SKIN|none> [--account A]      (your Arctic look; `none` = your Minecraft skin)
-arctic skins gallery [QUERY] [--new] [--page N]
-arctic skins take <GALLERY_ID> [--wear] | share <SKIN> [--name N] | report <GALLERY_ID>
+zr skins list
+zr skins add <PNG> [--name N] [--model classic|slim]
+zr skins rename <SKIN> <NAME> | model <SKIN> classic|slim | remove <SKIN> | export <SKIN> <PNG>
+zr skins wear <SKIN|none> [--account A]      (your Zr look; `none` = your Minecraft skin)
+zr skins gallery [QUERY] [--new] [--page N]
+zr skins take <GALLERY_ID> [--wear] | share <SKIN> [--name N] | report <GALLERY_ID>
 ```
 
 `SKIN` is a library skin's id (or its first characters) or name.
 
-### `arctic screenshots`, `replays`, `logs`
+### `zr screenshots`, `replays`, `logs`
 
 ```text
-arctic screenshots list [--instance I] [-n N] | remove <FILE>
-arctic replays list [--instance I] | remove <NAME> [--instance I]
-arctic logs [--instance I | --launcher] [-n N] [--level warn|error] [--follow] [--path]
+zr screenshots list [--instance I] [-n N] | remove <FILE>
+zr replays list [--instance I] | remove <NAME> [--instance I]
+zr logs [--instance I | --launcher] [-n N] [--level warn|error] [--follow] [--path]
 ```
 
 Removed screenshots and replays go to a `.trash` folder next to them. Watch a replay with
-`arctic launch --instance I --replay FILE`. `logs` shows an instance's last game log
+`zr launch --instance I --replay FILE`. `logs` shows an instance's last game log
 (`--follow` keeps printing new lines while the game runs).
 
-### `arctic accounts`
+### `zr accounts`
 
 ```text
-arctic accounts list
-arctic accounts login [--browser]     # device code by default (works over SSH)
-arctic accounts use <ACCOUNT>
-arctic accounts remove <ACCOUNT>
+zr accounts list
+zr accounts login [--browser]     # device code by default (works over SSH)
+zr accounts use <ACCOUNT>
+zr accounts remove <ACCOUNT>
 ```
 
 `<ACCOUNT>` is a username (case-insensitive), a Minecraft UUID (with or without dashes),
 or the internal id.
 
-### `arctic profiles`
+### `zr profiles`
 
 ```text
-arctic profiles list
-arctic profiles create <NAME> [--switch]
-arctic profiles use <PROFILE>
-arctic profiles rename <PROFILE> <NEW_NAME>
-arctic profiles remove <PROFILE>        # folder moves to profiles/.trash
+zr profiles list
+zr profiles create <NAME> [--switch]
+zr profiles use <PROFILE>
+zr profiles rename <PROFILE> <NEW_NAME>
+zr profiles remove <PROFILE>        # folder moves to profiles/.trash
 ```
 
 Every command works on the active profile unless you pass `-p, --profile <NAME>` (or set
-`ARCTIC_PROFILE`), e.g. `arctic -p Speedruns launch 1.16.1`.
+`ZR_PROFILE`), e.g. `zr -p Speedruns launch 1.16.1`.
 
-### `arctic migrate`
+### `zr migrate`
 
 Brings instances over from other launchers and clients: version, loader, mods, configs,
 worlds, resource and shader packs, options and servers. Originals are never changed and
@@ -214,10 +214,10 @@ old), and the own mods of LabyMod, Lunar and Feather. LabyMod and Lunar HUD layo
 keys can be applied too.
 
 ```text
-arctic migrate list [--folder <DIR>]
-arctic migrate instance <KEY_OR_NAME> [--skip mods,worlds,resourcepacks,shaderpacks,settings,screenshots] [--name <NAME>]
-arctic migrate all [--skip ...]
-arctic migrate hud <KEY> [--instance <INSTANCE>] [--on fps,coords,...]
+zr migrate list [--folder <DIR>]
+zr migrate instance <KEY_OR_NAME> [--skip mods,worlds,resourcepacks,shaderpacks,settings,screenshots] [--name <NAME>]
+zr migrate all [--skip ...]
+zr migrate hud <KEY> [--instance <INSTANCE>] [--on fps,coords,...]
 ```
 
 While importing, mods are checked the way the loaders check them: mods their own files
@@ -227,98 +227,98 @@ updated and shared. Lunar saves only settings that differ from its defaults, so 
 without a saved on/off state are listed; `--on` picks them (default: the ones that were
 moved somewhere).
 
-### `arctic share` and `arctic import`
+### `zr share` and `zr import`
 
 Share an instance (version, loader and the exact Modrinth versions of its mods, no jar
-files), a HUD layout, a crosshair, all Arctic Client settings, or a whole profile.
+files), a HUD layout, a crosshair, all Zr Client settings, or a whole profile.
 
 ```text
-arctic share instance|hud|crosshair|client|profile [--instance <INSTANCE>] [--as code|text|file] [--out <FILE>]
-arctic import <CODE | TEXT | FILE> [--instance <INSTANCE>]
+zr share instance|hud|crosshair|client|profile [--instance <INSTANCE>] [--as code|text|file] [--out <FILE>]
+zr import <CODE | TEXT | FILE> [--instance <INSTANCE>]
 ```
 
-A code (`abcd-efgh`) is stored on the Arctic server and needs a signed-in account; text
-(`arctic1.…`) and `.json` files work without it. Accounts, the proxy, Java paths and JVM
+A code (`abcd-efgh`) is stored on the Zr server and needs a signed-in account; text
+(`zr1.…`) and `.json` files work without it. Accounts, the proxy, Java paths and JVM
 arguments are never included, and everything imported is checked value by value first.
 
-### `arctic bedrock`
+### `zr bedrock`
 
 Minecraft: Bedrock Edition (Minecraft for Windows). `--preview` works on Minecraft Preview
 instead, and `--account <ID>` picks an Xbox account's folder for worlds and servers (the ids
 are in `status`; the default is the one played last).
 
 ```text
-arctic bedrock status | play
-arctic bedrock versions [--all] | install <VERSION|latest>
-arctic bedrock worlds list | import <MCWORLD_OR_FOLDER> | export <WORLD> [--to FILE] | backup <WORLD> | remove <WORLD>
-arctic bedrock packs list | import <MCPACK_OR_MCADDON> | remove <NAME|UUID>
-arctic bedrock servers list [--no-ping] | ping <ADDRESS> | add <ADDRESS> [--name N] | remove <ADDRESS>
+zr bedrock status | play
+zr bedrock versions [--all] | install <VERSION|latest>
+zr bedrock worlds list | import <MCWORLD_OR_FOLDER> | export <WORLD> [--to FILE] | backup <WORLD> | remove <WORLD>
+zr bedrock packs list | import <MCPACK_OR_MCADDON> | remove <NAME|UUID>
+zr bedrock servers list [--no-ping] | ping <ADDRESS> | add <ADDRESS> [--name N] | remove <ADDRESS>
 ```
 
 `install` switches the installed game to any version since 1.21.120, older or newer: Windows
 downloads the package from Microsoft and installs it over the current one, keeping worlds,
 packs and settings. The game must be owned on the Microsoft account signed in to the
 Microsoft Store, and the Store may update it again later. Removed worlds and packs go to
-`com.mojang\arctic-trash`; backups go to `bedrock\backups` in Arctic's folder.
+`com.mojang\zr-trash`; backups go to `bedrock\backups` in Zr's folder.
 
-### `arctic worlds`, `waypoints`, `servers`, `friends`, `defaults`, `skin`, `look`, `proxy`, `settings`, `crash`, `together`
+### `zr worlds`, `waypoints`, `servers`, `friends`, `defaults`, `skin`, `look`, `proxy`, `settings`, `crash`, `together`
 
 ```text
-arctic worlds list|sources [--instance <I>]
-arctic servers list [--instance <I>] [--no-ping] | ping <ADDRESS> | add <ADDRESS> [--name N] [--instance <I>]
-arctic servers move <ADDRESS> [--before <ADDRESS>] [--instance <I>]
-arctic servers browse [--premium|--cracked] [--random]
-arctic servers submit <ADDRESS> --name N [--description D] [--tag T]... | verify <ID>
+zr worlds list|sources [--instance <I>]
+zr servers list [--instance <I>] [--no-ping] | ping <ADDRESS> | add <ADDRESS> [--name N] [--instance <I>]
+zr servers move <ADDRESS> [--before <ADDRESS>] [--instance <I>]
+zr servers browse [--premium|--cracked] [--random]
+zr servers submit <ADDRESS> --name N [--description D] [--tag T]... | verify <ID>
     (submit goes straight to review; verify only reports that state)
-arctic servers review [--state pending] [--approve|--reject|--remove <ID>]   (needs ARCTIC_ADMIN_KEY)
-arctic friends list | add <CODE|NAME> | accept <NAME> | remove <NAME> [--account A]
-arctic friends recovery | restore <RECOVERY_CODE> [--account A]
-arctic friends chat <NAME> [--send TEXT]
-arctic defaults show | set <KEY> <VALUE> | unset <KEY> | capture [--instance I] | apply [--instance I] | clear
-arctic share options   (default game settings as a code)
-arctic friends invite <NAME> --server <ADDRESS> | --together <CODE>
-arctic friends profile [--name N] [--share-online B] [--share-server B] [--invites B] [--show-accounts B] [--link ACCOUNT] [--unlink ACCOUNT]
-arctic worlds import <FOLDER_OR_ZIP> | backup <WORLD> | remove <WORLD> [--instance <I>]
-arctic waypoints list [--world W] | add <NAME> <X> <Y> <Z> --world W [--dim D] | remove <NAME> --world W [--instance <I>]
+zr servers review [--state pending] [--approve|--reject|--remove <ID>]   (needs ZR_ADMIN_KEY)
+zr friends list | add <CODE|NAME> | accept <NAME> | remove <NAME> [--account A]
+zr friends recovery | restore <RECOVERY_CODE> [--account A]
+zr friends chat <NAME> [--send TEXT]
+zr defaults show | set <KEY> <VALUE> | unset <KEY> | capture [--instance I] | apply [--instance I] | clear
+zr share options   (default game settings as a code)
+zr friends invite <NAME> --server <ADDRESS> | --together <CODE>
+zr friends profile [--name N] [--share-online B] [--share-server B] [--invites B] [--show-accounts B] [--link ACCOUNT] [--unlink ACCOUNT]
+zr worlds import <FOLDER_OR_ZIP> | backup <WORLD> | remove <WORLD> [--instance <I>]
+zr waypoints list [--world W] | add <NAME> <X> <Y> <Z> --world W [--dim D] | remove <NAME> --world W [--instance <I>]
     (W is a server address, or sp:<world name>; the game's Compass and Minimap show them)
-arctic skin show | set <PNG> [--model classic|slim] | reset | cape <NAME|none>
-arctic look show | skin <PNG|none> | cape <PRESET|PNG|none> | wear [IDS...] | fit <ID> [--up N] [--forward N] [--mirror]
-arctic proxy show | set <HOST> [PORT] [--username U] [--password P] | off | test
-arctic settings show | get <KEY> | set <KEY> <VALUE>
-arctic crash [FILE] [--instance <I>]
-arctic together host [--port N] | join <CODE>
+zr skin show | set <PNG> [--model classic|slim] | reset | cape <NAME|none>
+zr look show | skin <PNG|none> | cape <PRESET|PNG|none> | wear [IDS...] | fit <ID> [--up N] [--forward N] [--mirror]
+zr proxy show | set <HOST> [PORT] [--username U] [--password P] | off | test
+zr settings show | get <KEY> | set <KEY> <VALUE>
+zr crash [FILE] [--instance <I>]
+zr together host [--port N] | join <CODE>
 ```
 
-### `arctic java <VERSION>`
+### `zr java <VERSION>`
 
 Prints the Java executable that version uses, installing the runtime if needed. This is
 handy for running tools against the same JVM.
 
-### `arctic paths`
+### `zr paths`
 
 Shows the data folder layout: settings, accounts, versions, libraries, assets, runtimes,
 instances and logs.
 
-### `arctic storage`
+### `zr storage`
 
 ```text
-arctic storage show
-arctic storage move <FOLDER|default>
-arctic storage use <FOLDER>
+zr storage show
+zr storage move <FOLDER|default>
+zr storage use <FOLDER>
 ```
 
-Where Arctic keeps everything (Settings → Storage in the launcher). `move` copies it all to an
+Where Zr keeps everything (Settings → Storage in the launcher). `move` copies it all to an
 empty folder (another drive, say) and uses it from then on; the old copy is removed the next
 time the launcher starts. Close the launcher first. `default` moves back to the usual place.
-`use` switches to a folder that already holds Arctic's files, copying nothing. Not available
-when `ARCTIC_DATA_DIR`, `--data-dir` or portable mode (`portable.txt`) sets the folder.
+`use` switches to a folder that already holds Zr's files, copying nothing. Not available
+when `ZR_DATA_DIR`, `--data-dir` or portable mode (`portable.txt`) sets the folder.
 
-### `arctic update [--beta]`
+### `zr update [--beta]`
 
 Checks GitHub Releases for a newer launcher. It only checks; installing happens in the
 GUI.
 
-### `arctic open [options]`
+### `zr open [options]`
 
 Starts the launcher window, detached. Options are passed through to the GUI:
 
@@ -330,15 +330,15 @@ Starts the launcher window, detached. Options are passed through to the GUI:
 | `--no-intro` | Skip the intro animation |
 | `--profile <NAME>` | Open in this profile |
 
-The launcher exe is looked up next to `arctic.exe` (as `arctic-launcher.exe` or
-`Arctic Launcher.exe`) or via `ARCTIC_LAUNCHER_EXE`.
+The launcher exe is looked up next to `zr.exe` (as `zr-launcher.exe` or
+`Moon Launcher.exe`) or via `ZR_LAUNCHER_EXE`.
 
 ## GUI flags
 
 The same flags work on the launcher itself, which is useful for desktop shortcuts:
 
 ```text
-"Arctic Launcher.exe" --launch 1.21.4 --account Steve --profile Speedruns --no-intro
+"Moon Launcher.exe" --launch 1.21.4 --account Steve --profile Speedruns --no-intro
 ```
 
 ## JSON output

@@ -25,15 +25,15 @@ jobs:
         run: bash .github/scripts/preflight.sh ar as bash cargo cc chmod cmake cp env git gzip ld make mkdir pkg-config python3 ranlib rustc sed sh tar tr uname xargs
       - name: Build on Ryzen
         env:
-          ARCTIC_MSA_CLIENT_ID: ${{ secrets.ARCTIC_MSA_CLIENT_ID }}
+          ZR_MSA_CLIENT_ID: ${{ secrets.ZR_MSA_CLIENT_ID }}
         shell: bash
         run: |
           set -euo pipefail
-          export CARGO_TARGET_DIR="$HOME/arctic-target"
-          cargo build --locked --release -p arctic-app -p arctic-cli
+          export CARGO_TARGET_DIR="$HOME/zr-target"
+          cargo build --locked --release -p zr-app -p zr-cli
           mkdir -p flatpak-input
-          cp "$CARGO_TARGET_DIR/release/arctic-launcher" "$CARGO_TARGET_DIR/release/arctic" flatpak-input/
-          "$CARGO_TARGET_DIR/release/arctic-launcher" --write-icon flatpak-input/icon.png 256
+          cp "$CARGO_TARGET_DIR/release/zr-launcher" "$CARGO_TARGET_DIR/release/zr" flatpak-input/
+          "$CARGO_TARGET_DIR/release/zr-launcher" --write-icon flatpak-input/icon.png 256
           python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])' > flatpak-input/version.txt
           git log -1 --format=%cs > flatpak-input/date.txt
       # Release client jars have no self-tests. The game checks run on a test flavour (self-test client
@@ -48,9 +48,9 @@ jobs:
           set -euo pipefail
           chmod +x mod/gradlew
           mkdir -p flatpak-input/game-test
-          python3 mod/build.py 1.21.11 1.21.4 26.3 1.8.9 --jobs 3 --scenes-pack "$PWD/flatpak-input/game-test/arctic-client.pack"
-          ARCTIC_DEV_PACK=1 CARGO_TARGET_DIR="$HOME/arctic-target-game-test" cargo build --locked --release -p arctic-cli
-          cp "$HOME/arctic-target-game-test/release/arctic" flatpak-input/game-test/arctic
+          python3 mod/build.py 1.21.11 1.21.4 26.3 1.8.9 --jobs 3 --scenes-pack "$PWD/flatpak-input/game-test/zr-client.pack"
+          ZR_DEV_PACK=1 CARGO_TARGET_DIR="$HOME/zr-target-game-test" cargo build --locked --release -p zr-cli
+          cp "$HOME/zr-target-game-test/release/zr" flatpak-input/game-test/zr
       - uses: actions/upload-artifact@v4
         with:
           name: flatpak-native
@@ -76,13 +76,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export GNUPGHOME="$RUNNER_TEMP/arctic-flatpak-keyring"
+          export GNUPGHOME="$RUNNER_TEMP/zr-flatpak-keyring"
           install -d -m700 "$GNUPGHOME"
           trap 'gpgconf --kill gpg-agent; rm -rf -- "$GNUPGHOME"' EXIT
           printf '%s' "$PRIVATE_KEY" | gpg --batch --import
           unset PRIVATE_KEY
           key=$(gpg --show-keys --with-colons packaging/flatpak/public-key.gpg | awk -F: '$1=="fpr" {print $10; exit}')
-          bash packaging/flatpak/build.sh flatpak-input flatpak-output https://brksfrb.github.io/arctic-launcher "$key"
+          bash packaging/flatpak/build.sh flatpak-input flatpak-output https://brksfrb.github.io/zr-launcher "$key"
           bash packaging/flatpak/test.sh flatpak-output "$key" flatpak-input/game-test
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,7 +1,7 @@
 # Literals tools/i18n_check.py never flags: names and technical words that are the same in
 # every language. One regular expression per line, matched against the whole literal.
 # Brands and product names
-Arctic( Launcher| Client| Launcher contributors)?
+Zr( Launcher| Client| Launcher contributors)?
 Minecraft( Launcher)?
 Microsoft
 Mojang

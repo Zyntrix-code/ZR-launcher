@@ -6,7 +6,7 @@ one() { # set ver arm mode rep [extra]
   local mv=$([ $ver = 189 ] && echo 1.8.9 || ([ $ver = 1211 ] && echo 1.21.11 || echo 26.3))
   local flag=$([ $ver = 189 ] && echo --noop || echo --perf)
   local tag=$([ $set = fixpack ] && echo fix1 || echo $set)
-  local ja=""; [[ $arm == a* ]] && ja="--arctic jars/$tag-$mv.jar"
+  local ja=""; [[ $arm == a* ]] && ja="--zr jars/$tag-$mv.jar"
   local jp=""; [[ $arm == *p ]] && jp="--polarium jars/pol-base-$mv.jar"
   local m=""; [ $mode = sp ] && m="--mode sp"
   timeout 900 python3 run.py $ver $set-$ver-$arm-$mode$rep $flag $ja $jp $m "$@" 2>&1 | tail -1

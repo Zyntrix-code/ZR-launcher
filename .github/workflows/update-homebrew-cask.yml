@@ -23,19 +23,19 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${HOMEBREW_TAP_TOKEN:-}" ]; then
-            echo "::warning::HOMEBREW_TAP_TOKEN is not set; skipping the immediate Homebrew cask update. The scheduled workflow in brksfrb/homebrew-arctic will still pick this up (every 6 hours). Add a fine-grained PAT with Actions write on brksfrb/homebrew-arctic as the HOMEBREW_TAP_TOKEN repository secret."
+            echo "::warning::HOMEBREW_TAP_TOKEN is not set; skipping the immediate Homebrew cask update. The scheduled workflow in brksfrb/homebrew-zr will still pick this up (every 6 hours). Add a fine-grained PAT with Actions write on brksfrb/homebrew-zr as the HOMEBREW_TAP_TOKEN repository secret."
             exit 0
           fi
           for i in $(seq 1 90); do
-            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx 'arctic-launcher-macos.zip'; then
-              echo "Found arctic-launcher-macos.zip"
+            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx 'zr-launcher-macos.zip'; then
+              echo "Found zr-launcher-macos.zip"
               break
             fi
             if [ "$i" -eq 90 ]; then
-              echo "::error::$TAG has no arctic-launcher-macos.zip after 90 minutes"
+              echo "::error::$TAG has no zr-launcher-macos.zip after 90 minutes"
               exit 1
             fi
-            echo "Waiting for arctic-launcher-macos.zip ($i/90)..."
+            echo "Waiting for zr-launcher-macos.zip ($i/90)..."
             sleep 60
           done
-          GH_TOKEN="$HOMEBREW_TAP_TOKEN" gh workflow run update.yml --repo brksfrb/homebrew-arctic
+          GH_TOKEN="$HOMEBREW_TAP_TOKEN" gh workflow run update.yml --repo brksfrb/homebrew-zr

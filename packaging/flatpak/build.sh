@@ -9,7 +9,7 @@ base_url=${3:?public repository base URL}
 base_url=${base_url%/}
 key=${4:?signing fingerprint}
 : "${GNUPGHOME:?isolated signing keyring}"
-app=com.arcticlauncher.ArcticLauncher
+app=com.zrlauncher.ZrLauncher
 runtime=25.08
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 test ! -e "$output" || { echo "Output already exists: $output" >&2; exit 1; }
@@ -23,8 +23,8 @@ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/fl
 flatpak install --user --assumeyes --noninteractive flathub \
   "org.freedesktop.Platform//$runtime" "org.freedesktop.Sdk//$runtime"
 flatpak build-init "$build" "$app" org.freedesktop.Sdk org.freedesktop.Platform "$runtime"
-install -Dm755 "$input/arctic-launcher" "$build/files/bin/arctic-launcher"
-install -Dm755 "$input/arctic" "$build/files/bin/arctic"
+install -Dm755 "$input/zr-launcher" "$build/files/bin/zr-launcher"
+install -Dm755 "$input/zr" "$build/files/bin/zr"
 install -Dm644 "$input/icon.png" "$build/files/share/icons/hicolor/256x256/apps/$app.png"
 install -Dm644 "$here/$app.desktop" "$build/files/share/applications/$app.desktop"
 install -Dm644 "$here/../../LICENSE" "$build/files/share/licenses/$app/LICENSE"
@@ -51,7 +51,7 @@ test -s "$build/files/share/app-info/xmls/$app.xml.gz"
 
 # Java games still need X11 on Wayland desktops. Network is also used by login and local
 # game/voice bridges. File picking uses XDG portals.
-flatpak build-finish "$build" --command=arctic-launcher \
+flatpak build-finish "$build" --command=zr-launcher \
   --share=network --share=ipc --socket=wayland --socket=x11 --socket=pulseaudio \
   --device=dri \
   --talk-name=org.kde.StatusNotifierWatcher \
@@ -62,10 +62,10 @@ flatpak build-update-repo --gpg-sign="$key" --generate-static-deltas \
 flatpak build-bundle --repo-url="$base_url/repo/" \
   --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
   --gpg-keys="$here/public-key.gpg" "$repo" \
-  "$output/downloads/arctic-launcher-linux-x64.flatpak" "$app" stable
+  "$output/downloads/zr-launcher-linux-x64.flatpak" "$app" stable
 
 public_key=$(base64 -w0 "$here/public-key.gpg")
-cat > "$output/site/arctic.flatpakref" <<EOF
+cat > "$output/site/zr.flatpakref" <<EOF
 [Flatpak Ref]
 Name=$app
 Branch=stable
@@ -75,16 +75,16 @@ RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo
 IsRuntime=false
 GPGKey=$public_key
 EOF
-cat > "$output/site/arctic.flatpakrepo" <<EOF
+cat > "$output/site/zr.flatpakrepo" <<EOF
 [Flatpak Repo]
 Title=ZR Launcher
 Url=$base_url/repo/
-Homepage=https://arcticlauncher.com
+Homepage=https://zrlauncher.com
 Description=Official ZR Launcher updates
 GPGKey=$public_key
 EOF
 cp "$here/public-key.gpg" "$output/site/public-key.gpg"
 cp "$here/index.html" "$output/site/index.html"
 cp "$input/icon.png" "$output/site/icon.png"
-cp "$output/site/arctic.flatpakref" "$output/downloads/arctic.flatpakref"
-(cd "$output/downloads" && sha256sum -- arctic-launcher-linux-x64.flatpak arctic.flatpakref > FLATPAK-SHA256SUMS.txt)
+cp "$output/site/zr.flatpakref" "$output/downloads/zr.flatpakref"
+(cd "$output/downloads" && sha256sum -- zr-launcher-linux-x64.flatpak zr.flatpakref > FLATPAK-SHA256SUMS.txt)

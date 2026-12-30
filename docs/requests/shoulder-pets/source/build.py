@@ -1,7 +1,7 @@
 """Build three original Minecraft-scale shoulder companions as animated GLBs.
 
 Run from any directory. Geometry is authored in player pixel units; the
-borrowed Arctic GLB writer only serializes this original geometry.
+borrowed Zr GLB writer only serializes this original geometry.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / "crates/arctic-cosmetics/assets/tools"))
+sys.path.insert(0, str(ROOT / "crates/zr-cosmetics/assets/tools"))
 
 from make_codex_meshes import animation_of
 from make_dragon_wings import Sculpture
@@ -68,7 +68,7 @@ def save(name,parts,nodes,tracks,period=3.2,keys=80):
             'baseColorFactor':[1,1,1,1],'metallicFactor':0,
             'roughnessFactor':1},'emissiveFactor':[.8,.36,.04],
             'doubleSided':True})
-    doc={'asset':{'version':'2.0','generator':'Arctic original shoulder pet trio'},
+    doc={'asset':{'version':'2.0','generator':'Zr original shoulder pet trio'},
          'scene':0,'scenes':[{'nodes':[0]}], 'nodes':nodes,'meshes':meshes,
          'materials':materials,
          'animations':[animation_of(glb,period,keys,tracks)]}

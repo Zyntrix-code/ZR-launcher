@@ -1,6 +1,6 @@
 # Build output
 /target/
-# The Arctic Client's jars (their pack, mod/dist/arctic-client.pack, is committed)
+# The Zr Client's jars (their pack, mod/dist/zr-client.pack, is committed)
 /mod/dist/*.jar
 **/*.rs.bk
 
@@ -37,8 +37,8 @@ Thumbs.db
 __pycache__/
 
 # Cosmetic kit output (regenerate with the scripts in tools/)
-/crates/arctic-cosmetics/assets/tools/out/
-/crates/arctic-cosmetics/assets/tools/__pycache__/
+/crates/zr-cosmetics/assets/tools/out/
+/crates/zr-cosmetics/assets/tools/__pycache__/
 
 # Game logs from running versions
 mod/versions/*/logs/

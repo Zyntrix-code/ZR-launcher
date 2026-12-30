@@ -80,12 +80,12 @@ def stacks(run, top=25):
             if fr: leaf[fr[0]] += 1
             seen = set()
             for f in fr:
-                if ('arcticlauncher' in f or 'polarium' in f) and f not in seen:
+                if ('zrlauncher' in f or 'polarium' in f) and f not in seen:
                     seen.add(f); incl[f] += 1
         print(f'--- {run} {name}: {n} samples ({(b - a) / 1000:.1f} s)')
         print('  leaf:')
         for f, c in leaf.most_common(top): print(f'   {100 * c / max(n, 1):5.1f}% {f}')
-        print('  arctic/polarium inclusive:')
+        print('  zr/polarium inclusive:')
         for f, c in incl.most_common(top): print(f'   {100 * c / max(n, 1):5.1f}% {f}')
 
 if __name__ == "__main__":

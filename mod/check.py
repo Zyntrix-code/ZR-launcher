@@ -1,4 +1,4 @@
-"""Check the Arctic Client for every target in targets.json without starting the game.
+"""Check the Zr Client for every target in targets.json without starting the game.
 
 Usage (from anywhere, JDK 25 on JAVA_HOME):  python mod/check.py [version ...] [--offline]
 (forge-1.8.9 is a version too: the Forge jar is built and its mixin hooks checked, forge/check_forge.py.)
@@ -18,8 +18,8 @@ import time
 from pathlib import Path
 
 MOD = Path(__file__).resolve().parent
-# Extra Gradle flags ("--offline", when a Maven is refusing Gradle); ARCTIC_GRADLE_FLAGS adds more (--stacktrace).
-OFFLINE = os.environ.get("ARCTIC_GRADLE_FLAGS", "").split()
+# Extra Gradle flags ("--offline", when a Maven is refusing Gradle); ZR_GRADLE_FLAGS adds more (--stacktrace).
+OFFLINE = os.environ.get("ZR_GRADLE_FLAGS", "").split()
 GRADLEW = MOD / ("gradlew.bat" if sys.platform == "win32" else "gradlew")
 MIXCHECK = MOD / "versions" / "fabric" / "mixcheck.py"
 LEGACY_MIXCHECK = MOD / "versions" / "legacy" / "mixcheck.py"
@@ -52,7 +52,7 @@ def gradle(cmd):
     if os.environ.get("GITHUB_ACTIONS") != "true" or "--offline" in cmd:
         return run_gradle(cmd)
 
-    if os.environ.get("ARCTIC_GRADLE_WARM_CACHE") == "true":
+    if os.environ.get("ZR_GRADLE_WARM_CACHE") == "true":
         print("== trying Gradle offline with the restored cache", flush=True)
         run = run_gradle([*cmd, "--offline"])
         if run.returncode == 0 or not (DEPENDENCY_ERROR.search(run.stdout) or OFFLINE_CACHE_MISS.search(run.stdout)):

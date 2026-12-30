@@ -1,16 +1,14 @@
 # Microsoft sign-in (for builders)
 
-This is for people building Arctic Launcher themselves. Official releases carry Arctic's
-own client ID; Minecraft sign-in works with it once Mojang approves it (step 2).
-
-Microsoft sign-in needs an Azure application (client) ID. It is **not** stored in the
-repository.
+Microsoft sign-in needs an Azure application (client) ID. A build without a
+configured client ID shows Microsoft sign-in as unavailable. The client ID is
+public, but it is **not** stored in this repository.
 
 ## 1. Register an Azure app
 
 1. Sign in to the [Azure portal](https://portal.azure.com) → **Microsoft Entra ID** →
    **App registrations** → **New registration**.
-2. **Name:** `Arctic Launcher` (or anything you like).
+2. **Name:** `Moon Launcher` (or anything you like).
 3. **Supported account types:** *Personal Microsoft accounts only*.
 4. **Redirect URI:** platform **Public client/native (mobile & desktop)**, value
    `http://localhost`. Microsoft ignores the port for loopback redirects on public clients,
@@ -36,14 +34,14 @@ Pick one; the launcher checks them in this order:
 
 1. **Environment variable** (good for development):
    ```powershell
-   $env:ARCTIC_MSA_CLIENT_ID = "00000000-0000-0000-0000-000000000000"
-   cargo run -p arctic-app
+   $env:ZR_MSA_CLIENT_ID = "00000000-0000-0000-0000-000000000000"
+   cargo run -p zr-app
    ```
-2. **Local config file** `%LOCALAPPDATA%\ArcticLauncher\msa.json`:
+2. **Local config file** `%LOCALAPPDATA%\ZrLauncher\msa.json`:
    ```json
    { "client_id": "00000000-0000-0000-0000-000000000000" }
    ```
-3. **Baked in at build time**: if `ARCTIC_MSA_CLIENT_ID` is set while compiling, it becomes
+3. **Baked in at build time**: if `ZR_MSA_CLIENT_ID` is set while compiling, it becomes
    the default. The release workflow does this from a GitHub Actions secret of the same name.
 
 A public client ID is not a secret (it ships inside every binary), but keeping it out of git
@@ -63,4 +61,4 @@ the common XSTS failures: no Xbox profile, child account, region.
 Scopes: `XboxLive.signin offline_access`.
 
 Tokens (the MSA refresh token and the Minecraft access token) are stored only in
-`%LOCALAPPDATA%\ArcticLauncher\accounts.json`.
+`%LOCALAPPDATA%\ZrLauncher\accounts.json`.

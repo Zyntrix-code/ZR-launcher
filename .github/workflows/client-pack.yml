@@ -1,8 +1,8 @@
 name: Client pack
 
-# The Arctic Client for every Minecraft version (mod/build.py), built on the Ryzen 9 runner instead
+# The Zr Client for every Minecraft version (mod/build.py), built on the Ryzen 9 runner instead
 # of the maintainer's PC, so a build doesn't take frames from a game. By hand only; the pack comes
-# back as an artifact (gh run download <run> -n arctic-client-pack). Nothing is committed here.
+# back as an artifact (gh run download <run> -n zr-client-pack). Nothing is committed here.
 
 on:
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
       - name: Build
         env:
           VERSIONS: ${{ inputs.versions }}
-          ARCTIC_GRADLE_FLAGS: ${{ inputs.gradle }}
+          ZR_GRADLE_FLAGS: ${{ inputs.gradle }}
         # Four Gradle builds at once: the node's game servers come first (the runner only gets
         # spare CPU and memory there).
         run: |
@@ -46,6 +46,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: arctic-client-pack
-          path: mod/dist/arctic-client.pack
+          name: zr-client-pack
+          path: mod/dist/zr-client.pack
           retention-days: 7

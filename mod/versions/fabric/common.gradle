@@ -112,7 +112,7 @@ def renames = [
 		['MC < 26.1', 'extractSlot', 'renderSlot'],
 		['MC < 1.21.11', 'Identifier', 'ResourceLocation'],
 		// Before 1.20 there was no GuiGraphics: a stand-in wraps the PoseStack.
-		['MC < 1.20', 'net.minecraft.client.gui.GuiGraphics', 'com.arcticlauncher.mod.compat.GuiGraphics'],
+		['MC < 1.20', 'net.minecraft.client.gui.GuiGraphics', 'com.zrlauncher.mod.compat.GuiGraphics'],
 		// Map colors were "material colors" before 1.20.
 		['MC < 1.20', 'MapColor', 'MaterialColor'],
 		// The key binds had no screen of their own before 1.18 (they were the Controls screen).
@@ -153,11 +153,11 @@ def patternRenames = [
 		['MC < 1.14', /(?<![A-Za-z0-9_])inventory\.getItem\(/, 'inventory.getInvStack('],
 		['MC < 1.14', /\.getItem\(slot\)/, '.getInvStack(slot)'],
 		['MC < 1.14', /level\.getEntity\(/, 'level.getEntityById('],
-		['MC < 1.14', /([A-Za-z.]+)\.copyFrom\(([^;]+)\);/, 'com.arcticlauncher.mod.Compat.copyPart($1, $2);'],
+		['MC < 1.14', /([A-Za-z.]+)\.copyFrom\(([^;]+)\);/, 'com.zrlauncher.mod.Compat.copyPart($1, $2);'],
 		['MC < 1.14', /HumanoidModel<\?>/, 'HumanoidModel'],
 		['MC < 1.14', /PlayerModel<AbstractClientPlayer>/, 'PlayerModel'],
 		// 1.13's NativeImage and DynamicTexture close through AutoCloseable (their own close() isn't named).
-		['MC < 1.14', /(?<![A-Za-z0-9_])(image|texture)\.close\(\)/, 'com.arcticlauncher.mod.Compat.closeQuietly($1)'],
+		['MC < 1.14', /(?<![A-Za-z0-9_])(image|texture)\.close\(\)/, 'com.zrlauncher.mod.Compat.closeQuietly($1)'],
 		// 1.13 runs a task on the game's thread with submit(Runnable) (execute takes a Callable there).
 		['MC < 1.14', /(?<!TIMER)\.execute\(/, '.submit('],
 ]
@@ -199,10 +199,10 @@ tasks.register('preprocessJava') {
 }
 
 base {
-	archivesName = "arctic-mod-${mc}"
+	archivesName = "zr-mod-${mc}"
 }
 
-// The shared Arctic Client core is compiled into this adapter.
+// The shared Zr Client core is compiled into this adapter.
 sourceSets {
 	main {
 		java.srcDirs = [preprocessedJava, '../../core/src/main/java']
@@ -240,13 +240,13 @@ dependencies {
 			forRepository {
 				repositories.flatDir { dirs mappingsJar.parentFile }
 			}
-			filter { includeGroup 'com.arcticlauncher.mappings' }
+			filter { includeGroup 'com.zrlauncher.mappings' }
 		}
-		mappings "com.arcticlauncher.mappings:mappings-${mc}-${tinyHash}:1.0"
+		mappings "com.zrlauncher.mappings:mappings-${mc}-${tinyHash}:1.0"
 	} else if (!atLeast('26.1')) {
 		mappings loom.officialMojangMappings()
 	}
-	// The class-loading agent (see ArcticAgent) edits Fabric Loader with ASM, which the game ships.
+	// The class-loading agent (see ZrAgent) edits Fabric Loader with ASM, which the game ships.
 	compileOnly 'org.ow2.asm:asm:9.9'
 	compileOnly 'org.ow2.asm:asm-tree:9.9'
 	if (atLeast('26.1')) {
@@ -294,7 +294,7 @@ processResources {
 			// Zoom, Freelook, Fullbright and the rest (see Compat.FEATURES): 1.20+ for now.
 			features: true,
 			hostedBans: atLeast('1.14'),
-			// Minecraft's own buttons, sliders, checkboxes and text boxes in the Arctic style (1.13: Widgets13).
+			// Minecraft's own buttons, sliders, checkboxes and text boxes in the Zr style (1.13: Widgets13).
 			restyleWidgets: atLeast('1.14'),
 			imageButtons: atLeast('1.14') && !atLeast('1.20.2'),
 			widgets13: !atLeast('1.14'),
@@ -413,7 +413,7 @@ processResources {
 			framerateTracker: atLeast('1.21.2'),
 			// Softer shadows under the smooth font: the game's own shadow colour hook exists from 1.21.6.
 			fontShadow: atLeast('1.21.6'),
-			// The player list's Arctic picture without a shadow before styles could say so (1.21.4): a font hook / a blank shadow glyph.
+			// The player list's Zr picture without a shadow before styles could say so (1.21.4): a font hook / a blank shadow glyph.
 			badgeShadow: atLeast('1.16') && !atLeast('1.21.4'),
 			badgeShadow13: !atLeast('1.16'),
 			badgeSnap: true,
@@ -422,7 +422,7 @@ processResources {
 			fontSharpStb: atLeast('1.14') && !atLeast('1.20.5'),
 			// 1.21.9+ look players up by name off the game's thread (player heads): made safe.
 			playerInfoRace: atLeast('1.21.9'),
-			// Controls' category sort order is a plain map before 1.21.9; Arctic's own category must be added to it.
+			// Controls' category sort order is a plain map before 1.21.9; Zr's own category must be added to it.
 			keyCategoryAccess: !atLeast('1.21.9'),
 			// Panorama capture: the fog's sunset tint follows the look direction until 1.21.11 (see PanoramaFogMixin);
 			// the game renderer's panoramic mode and the window size need accessors before 1.17.
@@ -439,7 +439,7 @@ processResources {
 			cosmeticGlowPipeline: atLeast('1.21.11') && !atLeast('26.1'),
 	]
 	inputs.properties props
-	filesMatching(['fabric.mod.json', 'arctic.mixins.json']) {
+	filesMatching(['fabric.mod.json', 'zr.mixins.json']) {
 		expand props
 	}
 	// GlyphProviderBuilderType gains SPACE in 1.19. Keep the bitmap providers;
@@ -460,8 +460,8 @@ processResources {
 	// too, from the same sources, so name tags never fall back to missing glyphs.
 	if (atLeast('1.21.6')) {
 		from('../../core/src/main/resources') {
-			include 'assets/arctic/font/*.json'
-			include 'assets/arctic/textures/font/*.png'
+			include 'assets/zr/font/*.json'
+			include 'assets/zr/textures/font/*.png'
 			into 'resourcepacks/client'
 		}
 	}
@@ -473,7 +473,7 @@ processResources {
 	if (!atLeast('26.1')) {
 		exclude 'resourcepacks/smooth_font/pack.mcmeta'
 		exclude 'resourcepacks/smooth_font/assets/minecraft/**'
-		exclude 'resourcepacks/smooth_font/assets/arctic/font/*.json'
+		exclude 'resourcepacks/smooth_font/assets/zr/font/*.json'
 	}
 }
 
@@ -488,10 +488,10 @@ java {
 	targetCompatibility = JavaVersion.toVersion(javaVersion)
 }
 
-// The jar is also a Java agent (started with -javaagent before the game, see ArcticAgent).
+// The jar is also a Java agent (started with -javaagent before the game, see ZrAgent).
 tasks.named('jar') {
 	manifest {
-		attributes('Premain-Class': 'com.arcticlauncher.mod.startup.ArcticAgent')
+		attributes('Premain-Class': 'com.zrlauncher.mod.startup.ZrAgent')
 	}
 }
 

@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Time Play -> Java process -> game window with the launcher's real pipeline.
 
-Runs `startup_bench` (arctic-core example, `--features offline-accounts`) in isolated data
+Runs `startup_bench` (zr-core example, `--features offline-accounts`) in isolated data
 roots, never a real launcher folder:
 
   first    a fresh root, nothing cached: everything is downloaded and set up
   repeat   the same launch again, everything present (median of --repeats)
-  switch   the Arctic Client profile going back and forth between the versions in one
+  switch   the Zr Client profile going back and forth between the versions in one
            instance, the way the default instance is used
 
 Per launch it records the launcher's own step timer ("ready to start in ..."), the
 downloads, the time to the Java process, and with --window the time to the game window
 (needs Xvfb; one JVM at a time).
 
-  cargo build --release -p arctic-core --features offline-accounts --example startup_bench
+  cargo build --release -p zr-core --features offline-accounts --example startup_bench
   tools/launchbench/run.py --bench target/release/examples/startup_bench \\
       --work <scratch dir> --out results.json [--window] [--label before]
   tools/launchbench/run.py --compare before.json after.json    # markdown table
@@ -34,7 +34,7 @@ import sys
 import time
 
 VERSIONS = ["1.8.9", "26.3"]
-PROFILES = ["vanilla", "fabric", "arctic"]
+PROFILES = ["vanilla", "fabric", "zr"]
 READY = re.compile(r"ready to start in (\d+)ms: (.*)")
 STEP = re.compile(r"(.+) (\d+)ms$")
 BATCH = re.compile(r"\] (?:\S+ )?([A-Z][\w ]+): (\d+) of \d+ files, ([\d.]+) MB in ([\d.]+) s")
@@ -45,9 +45,9 @@ def launch(bench, root, version, profile, window):
     cmd = [bench, root, version, "--profile", profile, "--spawn"]
     if window:
         cmd = ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24"] + cmd + ["--window", str(window)]
-    # The offline bench account must not sign in at the real Arctic server.
+    # The offline bench account must not sign in at the real Zr server.
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
-    env.setdefault("ARCTIC_COSMETICS_URL", "http://127.0.0.1:9")
+    env.setdefault("ZR_COSMETICS_URL", "http://127.0.0.1:9")
     started = time.monotonic()
     done = subprocess.run(cmd, capture_output=True, text=True, env=env)
     wall = round((time.monotonic() - started) * 1000)
@@ -135,23 +135,23 @@ def measure(args):
                   f"({first['download_s']:.1f} s downloading), repeat "
                   f"{results['cases'][f'{version} {profile} repeat']['play_to_java_ms']} ms",
                   flush=True)
-            if not (args.switch and profile == "arctic"):
+            if not (args.switch and profile == "zr"):
                 shutil.rmtree(root, ignore_errors=True)
-    if args.switch and "arctic" in args.profiles and len(args.versions) > 1:
+    if args.switch and "zr" in args.profiles and len(args.versions) > 1:
         # One instance, the versions taking turns: bring the others' files into the first root.
-        root = os.path.join(args.work, f"root-{args.versions[0]}-arctic")
+        root = os.path.join(args.work, f"root-{args.versions[0]}-zr")
         for version in args.versions[1:]:
-            launch(args.bench, root, version, "arctic", 0)
-            launch(args.bench, root, version, "arctic", 0)
-            shutil.rmtree(os.path.join(args.work, f"root-{version}-arctic"), ignore_errors=True)
+            launch(args.bench, root, version, "zr", 0)
+            launch(args.bench, root, version, "zr", 0)
+            shutil.rmtree(os.path.join(args.work, f"root-{version}-zr"), ignore_errors=True)
         runs = {v: [] for v in args.versions}
         for _ in range(args.repeats):
             for version in args.versions:
-                runs[version].append(launch(args.bench, root, version, "arctic", 0))
+                runs[version].append(launch(args.bench, root, version, "zr", 0))
         for version in args.versions:
-            results["cases"][f"{version} arctic switch"] = summary(runs[version])
-            print(f"{version} arctic switch: "
-                  f"{results['cases'][f'{version} arctic switch']['play_to_java_ms']} ms",
+            results["cases"][f"{version} zr switch"] = summary(runs[version])
+            print(f"{version} zr switch: "
+                  f"{results['cases'][f'{version} zr switch']['play_to_java_ms']} ms",
                   flush=True)
         shutil.rmtree(root, ignore_errors=True)
     save()

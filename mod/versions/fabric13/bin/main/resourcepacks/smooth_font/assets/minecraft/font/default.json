@@ -12,7 +12,7 @@
     },
     {
       "type": "ttf",
-      "file": "arctic:inter.ttf",
+      "file": "zr:inter.ttf",
       "size": 8.5,
       "oversample": 1.0,
       "shift": [

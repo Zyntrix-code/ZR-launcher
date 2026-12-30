@@ -53,7 +53,7 @@ jobs:
           rustup update stable --no-self-update
           rustup target add x86_64-pc-windows-msvc
           # Outside the checkout (which is cleaned each run), so later builds reuse it.
-          echo "CARGO_TARGET_DIR=$HOME/arctic-target" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_DIR=$HOME/zr-target" >> "$GITHUB_ENV"
 
       - name: Check tag matches Cargo version
         if: startsWith(github.ref, 'refs/tags/')
@@ -66,32 +66,32 @@ jobs:
 
       - name: Build (Linux)
         env:
-          # Arctic's own Azure client ID (see docs/microsoft-auth.md). Minecraft
+          # Zr's own Azure client ID (see docs/microsoft-auth.md). Minecraft
           # sign-in works once Mojang has approved it; no rebuild needed then.
-          ARCTIC_MSA_CLIENT_ID: ${{ secrets.ARCTIC_MSA_CLIENT_ID }}
-        run: cargo build --release --locked -p arctic-app -p arctic-cli
+          ZR_MSA_CLIENT_ID: ${{ secrets.ZR_MSA_CLIENT_ID }}
+        run: cargo build --release --locked -p zr-app -p zr-cli
 
       - name: Build (Windows)
         env:
-          ARCTIC_MSA_CLIENT_ID: ${{ secrets.ARCTIC_MSA_CLIENT_ID }}
+          ZR_MSA_CLIENT_ID: ${{ secrets.ZR_MSA_CLIENT_ID }}
         run: |
           # Use the target rustflags in .cargo/config.toml even on a shared runner.
           unset RUSTFLAGS CARGO_ENCODED_RUSTFLAGS
-          cargo xwin build --release --locked --target x86_64-pc-windows-msvc -p arctic-app -p arctic-cli 2>&1 | tee xwin.log
+          cargo xwin build --release --locked --target x86_64-pc-windows-msvc -p zr-app -p zr-cli 2>&1 | tee xwin.log
           # build.rs only warns when the icon can't go in; a release must have it.
           if grep -q "could not embed exe icon" xwin.log; then echo "the Windows exe has no icon"; exit 1; fi
 
       - name: Stage assets
         run: |
           mkdir -p dist/windows dist/linux
-          cp "$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/arctic-launcher.exe" dist/windows/arctic-launcher-windows-x64.exe
-          cp "$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/arctic.exe" dist/windows/arctic-windows-x64.exe
-          cp "$CARGO_TARGET_DIR/release/arctic-launcher" dist/linux/arctic-launcher-linux-x64
-          cp "$CARGO_TARGET_DIR/release/arctic" dist/linux/arctic-linux-x64
+          cp "$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/zr-launcher.exe" dist/windows/zr-launcher-windows-x64.exe
+          cp "$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/zr.exe" dist/windows/zr-windows-x64.exe
+          cp "$CARGO_TARGET_DIR/release/zr-launcher" dist/linux/zr-launcher-linux-x64
+          cp "$CARGO_TARGET_DIR/release/zr" dist/linux/zr-linux-x64
           # The AppImage is an extra download; the plain binaries above stay the update source for
           # existing installs. Built from the same launcher binary (tools pinned by SHA-256).
           # Scratch goes in the workspace (disk), never the runner's RAM-backed /tmp.
-          WORK_BASE="$GITHUB_WORKSPACE/.appimage-work" packaging/appimage/build.sh dist/linux/arctic-launcher-linux-x64 dist/linux/arctic-launcher-linux-x64.AppImage
+          WORK_BASE="$GITHUB_WORKSPACE/.appimage-work" packaging/appimage/build.sh dist/linux/zr-launcher-linux-x64 dist/linux/zr-launcher-linux-x64.AppImage
           # License notices for bundled third-party code, uploaded next to the binaries.
           cp THIRD_PARTY_NOTICES dist/windows/THIRD_PARTY_NOTICES
           cp THIRD_PARTY_NOTICES dist/linux/THIRD_PARTY_NOTICES
@@ -159,10 +159,10 @@ jobs:
 
       - name: Build
         env:
-          ARCTIC_MSA_CLIENT_ID: ${{ secrets.ARCTIC_MSA_CLIENT_ID }}
+          ZR_MSA_CLIENT_ID: ${{ secrets.ZR_MSA_CLIENT_ID }}
         run: |
-          cargo build --release --locked -p arctic-app -p arctic-cli --target aarch64-apple-darwin
-          cargo build --release --locked -p arctic-app -p arctic-cli --target x86_64-apple-darwin
+          cargo build --release --locked -p zr-app -p zr-cli --target aarch64-apple-darwin
+          cargo build --release --locked -p zr-app -p zr-cli --target x86_64-apple-darwin
 
       # Signs with the Developer ID and notarizes when the Apple secrets are set; without them the app is
       # ad-hoc signed as before.
@@ -178,7 +178,7 @@ jobs:
             echo "No Apple secrets: the Mac app is ad-hoc signed."
             exit 0
           fi
-          keychain="$RUNNER_TEMP/arctic.keychain-db"
+          keychain="$RUNNER_TEMP/zr.keychain-db"
           password=$(openssl rand -base64 24)
           security create-keychain -p "$password" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
@@ -206,7 +206,7 @@ jobs:
           version=$(grep -m1 '^version = ' Cargo.toml | cut -d '"' -f2)
           bash packaging/macos/make-app.sh "$version"
           mkdir mac-dist
-          cp dist/arctic-launcher-macos.zip dist/arctic-launcher-macos dist/arctic-macos mac-dist/
+          cp dist/zr-launcher-macos.zip dist/zr-launcher-macos dist/zr-macos mac-dist/
 
       - name: Attest macOS release assets
         if: startsWith(github.ref, 'refs/tags/')
@@ -265,7 +265,7 @@ jobs:
           # which then publishes it: packaging/windows/sign-release.ps1.
           # No --generate-notes: that appends GitHub's "What's Changed" PR list,
           # which we don't want in the notes or the Discord / website changelog.
-          gh release create "$GITHUB_REF_NAME" dist/* --title "Arctic Launcher $GITHUB_REF_NAME" --notes-file notes.md --draft $prerelease
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Moon Launcher $GITHUB_REF_NAME" --notes-file notes.md --draft $prerelease
       - name: Verify draft checksums
         # Report only: a failure here must not stop mac-assets from adding the Mac app.
         continue-on-error: true
@@ -290,7 +290,7 @@ jobs:
       - name: Add the Mac app
         run: |
           set -euo pipefail
-          chmod +x mac/arctic-launcher-macos mac/arctic-macos
+          chmod +x mac/zr-launcher-macos mac/zr-macos
           (cd mac && sha256sum -- *) > mac.sums
           gh release upload "$GITHUB_REF_NAME" mac/* --clobber
           # Read the current manifests after uploading the Mac files to pick up any signing changes.

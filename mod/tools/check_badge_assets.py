@@ -19,11 +19,11 @@ def check(path):
         assert not any(Path(n).stem.split('$')[0] in {'BadgeTest', 'LegacyBadgeTest'} for n in names), path
         fallback = 'assets/minecraft/font/default.json'
         assert jar.read(fallback) == (ASSETS / fallback).read_bytes(), (path, fallback)
-        for picture in sorted((ASSETS / 'assets/arctic').glob('badge*.png')):
-            asset = f'assets/arctic/{picture.name}'
+        for picture in sorted((ASSETS / 'assets/zr').glob('badge*.png')):
+            asset = f'assets/zr/{picture.name}'
             assert jar.read(asset) == picture.read_bytes(), (path, asset)
-        for source in sorted((ASSETS / 'assets/arctic/font').glob('badge*.json')):
-            font = f'assets/arctic/font/{source.name}'
+        for source in sorted((ASSETS / 'assets/zr/font').glob('badge*.json')):
+            font = f'assets/zr/font/{source.name}'
             assert jar.read(font) == source.read_bytes(), (path, font)
             prefixes = ['']
             # These versions register a required client pack without depending on Fabric API.
@@ -40,8 +40,8 @@ def check(path):
 
 
 def main():
-    jars = sorted((MOD / 'dist').glob('arctic-mod-*.jar'))
-    forge = MOD / 'dist/arctic-forge-1.8.9.jar'
+    jars = sorted((MOD / 'dist').glob('zr-mod-*.jar'))
+    forge = MOD / 'dist/zr-forge-1.8.9.jar'
     if forge.exists():
         jars.append(forge)
     assert len(jars) == len(json.loads((MOD / 'targets.json').read_text())) + 1, 'Build all targets and Forge first'
