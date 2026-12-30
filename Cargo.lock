@@ -7777,7 +7777,7 @@ dependencies = [
 
 [[package]]
 name = "zr-app"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "aes-gcm",
  "arboard",
@@ -7822,7 +7822,7 @@ dependencies = [
 
 [[package]]
 name = "zr-cli"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "clap",
  "log",
@@ -7834,7 +7834,7 @@ dependencies = [
 
 [[package]]
 name = "zr-core"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "aes-gcm",
  "base64 0.23.1",
@@ -7878,7 +7878,7 @@ dependencies = [
 
 [[package]]
 name = "zr-mesh"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "png",
  "serde_json",
@@ -7886,7 +7886,7 @@ dependencies = [
 
 [[package]]
 name = "zr-panorama"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "image",
  "mp4",
@@ -7896,7 +7896,7 @@ dependencies = [
 
 [[package]]
 name = "zr-ping"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "base64 0.23.1",
  "serde_json",
@@ -7905,7 +7905,7 @@ dependencies = [
 
 [[package]]
 name = "zr-share"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "bytes",
  "data-encoding",
@@ -7919,7 +7919,7 @@ dependencies = [
 
 [[package]]
 name = "zr-voice"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "aes-gcm",
  "cpal",

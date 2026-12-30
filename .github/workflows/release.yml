@@ -27,9 +27,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/pack-fresh.yml
 
-  # Windows and Linux, both on the Ryzen 9 runner (Debian 13; Windows through cargo-xwin). It's a
-  # Flash Hosting node: builds get its spare CPU only. Tags and runs by hand only: it never takes
-  # branch, schedule or pull request jobs (the cache there persists between runs anyway).
+  # Windows and Linux build on GitHub-hosted Ubuntu. Windows is cross-compiled through cargo-xwin.
+  # Tags and runs by hand only: this job does not run for branch pushes or schedules.
   build:
     permissions:
       contents: read
@@ -37,23 +36,32 @@ jobs:
       attestations: write
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     needs: [pack]
-    runs-on: [self-hosted, linux, x64, ryzen]
+    runs-on: ubuntu-24.04
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v5
 
+      - name: Linux build tools
+        run: bash .github/scripts/apt-install.sh libasound2-dev clang cmake llvm pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-xwin
+        run: cargo install cargo-xwin --locked
+
       - name: Check runner tools
-        # cargo-xwin supplies its clang-cl alias and can source LLVM tools from Rust's toolchain.
         run: bash .github/scripts/preflight.sh ar as bash cargo cargo-xwin cc chmod clang cmake cp curl cut dirname env file git grep install ld llvm-rc make mkdir mktemp ninja pkg-config python3 ranlib readlink realpath rm rustc rustup sh sha256sum tar tee
 
       - name: Toolchain and build folder
         run: |
-          rustup update stable --no-self-update
           rustup target add x86_64-pc-windows-msvc
-          # Outside the checkout (which is cleaned each run), so later builds reuse it.
-          echo "CARGO_TARGET_DIR=$HOME/zr-target" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_DIR=$GITHUB_WORKSPACE/target" >> "$GITHUB_ENV"
 
       - name: Check tag matches Cargo version
         if: startsWith(github.ref, 'refs/tags/')

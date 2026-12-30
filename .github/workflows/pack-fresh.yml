@@ -39,9 +39,9 @@ concurrency:
 
 jobs:
   pack:
-    # Not for pull requests from forks: this runner is ours.
+    # Not for pull requests from forks: this job builds the full client pack.
     if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'ready') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-    runs-on: [self-hosted, linux, x64, ryzen]
+    runs-on: ubuntu-24.04
     defaults:
       run:
         shell: bash
@@ -50,14 +50,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check runner tools
-        # setup-java puts java and javac on PATH before the pack build.
-        run: bash .github/scripts/preflight.sh bash chmod cp env git gzip python3 sed sh tar tr uname xargs
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "25"
+
+      - name: Check runner tools
+        run: bash .github/scripts/preflight.sh bash chmod cp env git gzip python3 sed sh tar tr uname xargs
 
       - name: Build the pack from source
         # Four Gradle builds at once, as in client-pack.yml: the node's game servers come first.
